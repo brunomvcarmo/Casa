@@ -1,7 +1,7 @@
 {
-  "name": "Casa — compras e jantares",
+  "name": "Casa — compras, tarefas e jantares",
   "short_name": "Casa",
-  "description": "Lista de compras e jantares da família, ao vivo em todos os telemóveis.",
+  "description": "Compras, tarefas e jantares da família, ao vivo em todos os telemóveis.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

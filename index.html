@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Casa</title>
-<meta name="description" content="Lista de compras e jantares da família, ao vivo em todos os telemóveis.">
+<meta name="description" content="Compras, tarefas e jantares da família, ao vivo em todos os telemóveis.">
 <meta name="theme-color" content="#d8392b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -113,9 +113,16 @@ ul{list-style:none;margin:0;padding:0}
 
 /* Jantares */
 .wk{margin-top:22px}
+details.mais{margin-top:10px}
+details.mais summary{cursor:pointer;font-weight:700;font-size:17px;padding:12px 0}
+form#tf{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#tnm{flex:1 1 220px;height:48px;border:0;border-radius:12px;padding:0 14px;font-size:16px;background:#fff;color:#1c1a18}
+#tgo{height:48px;border:0;border-radius:12px;padding:0 20px;background:var(--yel);color:var(--yeli);font-weight:800;flex:0 0 auto}
+.lojas.para::before{content:"Para:"}
 .wk h2{font-size:14px;font-weight:600;color:var(--mut);margin:0 0 8px}
-.day{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px}
-.day h3{margin:0;font-size:22px;line-height:1.2}
+.day{background:var(--card);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.day h3{margin:0;font-size:19px;line-height:1.2}
+.day h3 small{font-size:15px;font-weight:600;color:var(--mut)}
 .day .resumo{margin:2px 0 10px;color:var(--mut);font-size:15px}
 .pess{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line)}
 .pess .quem{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px;flex:1 1 120px}
@@ -135,7 +142,7 @@ ul{list-style:none;margin:0;padding:0}
 #bar .wrap{display:flex;align-items:center;gap:12px;padding-block:12px}
 #bar p{margin:0;flex:1;font-weight:600}
 #done{height:48px;border:0;border-radius:12px;padding:0 22px;background:var(--yel);color:var(--yeli);font-weight:800;font-size:17px}
-nav#tabs{position:fixed;left:0;right:0;bottom:0;height:var(--nav);padding-bottom:env(safe-area-inset-bottom);background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;z-index:7}
+nav#tabs{position:fixed;left:0;right:0;bottom:0;height:var(--nav);padding-bottom:env(safe-area-inset-bottom);background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);z-index:7}
 nav#tabs button{border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:700;font-size:13px;color:var(--mut);position:relative}
 nav#tabs svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav#tabs button[aria-selected=true]{color:var(--red)}
@@ -182,6 +189,11 @@ dialog input,dialog select{height:46px;border:1.5px solid var(--line);border-rad
       <button id="go" type="submit">Pedir</button>
       <div class="lojas" id="lj" role="radiogroup" aria-label="Onde comprar"></div>
     </form>
+    <form id="tf" autocomplete="off" hidden>
+      <input id="tnm" placeholder="Ex.: trazer a roupa para baixo" aria-label="Tarefa" maxlength="120" enterkeyhint="done">
+      <button id="tgo" type="submit">Pedir</button>
+      <div class="lojas para" id="tpara" role="radiogroup" aria-label="Para quem"></div>
+    </form>
   </div>
 </header>
 
@@ -208,6 +220,15 @@ dialog input,dialog select{height:46px;border:1.5px solid var(--line);border-rad
     <div class="empty" id="fEmpty" hidden><b>Não falta nada</b>Quando alguém pedir alguma coisa, aparece aqui.</div>
   </section>
 
+  <section id="vTarefa" hidden>
+    <div id="tl"></div>
+    <div class="empty" id="tEmpty" hidden><b>Nada para fazer</b>Quando alguém precisar de ajuda com alguma coisa, escreve-a lá em cima.</div>
+    <div id="tFeito" hidden>
+      <h2 class="sec">Feito recentemente</h2>
+      <ul id="td"></ul>
+    </div>
+  </section>
+
   <section id="vJantar" hidden>
     <p id="jNota" class="sub" hidden></p>
     <div id="jl"></div>
@@ -223,6 +244,7 @@ dialog input,dialog select{height:46px;border:1.5px solid var(--line);border-rad
 
 <nav id="tabs" role="tablist" aria-label="Secções">
   <button type="button" role="tab" data-t="compras" id="tCompras"><svg viewBox="0 0 24 24"><path d="M3 4h2.5l2.2 10.5a1.5 1.5 0 0 0 1.5 1.2h8.3a1.5 1.5 0 0 0 1.5-1.1L21 8H6.3"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>Compras<span class="badge" id="nFalta" hidden></span></button>
+  <button type="button" role="tab" data-t="tarefas" id="tTarefa"><svg viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="18" rx="2.5"/><path d="M8 9.5l1.6 1.6L12.5 8M8 15.5l1.6 1.6 2.9-3.1M14.5 10h2.5M14.5 16h2.5"/></svg>Tarefas<span class="badge" id="nTarefa" hidden></span></button>
   <button type="button" role="tab" data-t="jantar" id="tJantar"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="6"/><circle cx="12" cy="13" r="3"/><path d="M3 4v5a2 2 0 0 0 2 2v9M5 4v4M21 4c-1.5 1-2 3-2 5s1 2 2 2v9"/></svg>Jantares<span class="ponto" id="nJantar" hidden></span></button>
 </nav>
 
@@ -244,6 +266,19 @@ dialog input,dialog select{height:46px;border:1.5px solid var(--line);border-rad
   </form>
 </dialog>
 
+<dialog id="dlgT">
+  <form method="dialog" id="tef">
+    <h3>Editar tarefa</h3>
+    <label>Tarefa<input id="tenm" maxlength="120" required></label>
+    <label>Para quem<select id="tepara"></select></label>
+    <div class="acts">
+      <button type="button" class="del" id="tedel">Apagar</button>
+      <button type="button" id="tecan">Cancelar</button>
+      <button type="submit" class="pri">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
 <dialog id="who">
   <form method="dialog" id="wf">
     <h3>Quem és?</h3>
@@ -255,7 +290,7 @@ dialog input,dialog select{height:46px;border:1.5px solid var(--line);border-rad
 <script>
 {
 // ---------- configuração ----------
-const APP_VER='20261215173059';   // escrita por scripts/versao.py a cada publicação (igual a versao.txt)
+const APP_VER='20261215203321';   // escrita por scripts/versao.py a cada publicação (igual a versao.txt)
 const DB=window.__DB||'https://fora-da-caixa-b1efa-default-rtdb.europe-west1.firebasedatabase.app';
 const BASE='compras/familia';     // tudo da app fica aqui no Firebase: itens/ (compras) e jantares/
 const KEY='compras-';             // prefixo do localStorage
@@ -319,20 +354,21 @@ $('lj').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)
 $('fl').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b) return;filtro=b.dataset.l;try{localStorage.setItem('compras-filtro',filtro)}catch(_){}drawLojas();render()});
 
 // ---------- separadores ----------
-// aba = 'compras' | 'jantar' (barra de baixo); vista = 'pedir' | 'falta' (dentro das compras)
+// aba = 'compras' | 'tarefas' | 'jantar' (barra de baixo); vista = 'pedir' | 'falta' (dentro das compras)
 let aba=ls.get('aba','compras'),vista=ls.get('vista','pedir');
-if(!['compras','jantar'].includes(aba)) aba='compras';
+if(!['compras','tarefas','jantar'].includes(aba)) aba='compras';
 if(!['pedir','falta'].includes(vista)) vista='pedir';
 function mostrar(){
   const c=aba==='compras';
-  $('tit').textContent=c?'Compras':'Jantares';
-  $('tCompras').setAttribute('aria-selected',c);$('tJantar').setAttribute('aria-selected',!c);
+  $('tit').textContent={compras:'Compras',tarefas:'Tarefas',jantar:'Jantares'}[aba];
+  $('tCompras').setAttribute('aria-selected',c);$('tTarefa').setAttribute('aria-selected',aba==='tarefas');$('tJantar').setAttribute('aria-selected',aba==='jantar');
+  $('tf').hidden=aba!=='tarefas';$('vTarefa').hidden=aba!=='tarefas';
   $('seg').hidden=!c;
   $('sPedir').setAttribute('aria-selected',vista==='pedir');$('sFalta').setAttribute('aria-selected',vista==='falta');
   $('add').hidden=!(c&&vista==='pedir');
   $('vPedir').hidden=!(c&&vista==='pedir');
   $('vFalta').hidden=!(c&&vista==='falta');
-  $('vJantar').hidden=c;
+  $('vJantar').hidden=aba!=='jantar';
   render();
 }
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b) return;aba=b.dataset.t;ls.set('aba',aba);mostrar();scrollTo(0,0)});
@@ -344,7 +380,7 @@ $('seg').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b
 let server={},loaded=false,me=ls.get('nome','');
 // cada alteração: {p:'itens/<id>' ou 'jantares/<dia>/<nome>', k:'put'|'patch'|'del', d}
 let outbox=ls.get('fila',[]).map(o=>o.p?o:{...o,p:'itens/'+o.id}).filter(o=>typeof o.p==='string');
-let items=new Map(),jantares={};
+let items=new Map(),jantares={},tarefas=new Map();
 const flash=new Set();
 const STATES=['need','cart','bought'];
 const str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
@@ -354,6 +390,11 @@ function clean(d){
   return {name:str(d.name,80),qty:str(d.qty,20),note:str(d.note,120),cat:catById[d.cat]?d.cat:'outros',
     state:STATES.includes(d.state)?d.state:'need',by:str(d.by,24),at:num(d.at),
     boughtAt:num(d.boughtAt),boughtBy:str(d.boughtBy,24),loja:lojaById[d.loja]?d.loja:'',u:num(d.u)};
+}
+// tarefas/<id> = {t, para: nome ou '' (qualquer um), by, at, done, doneBy, doneAt, u}
+function cleanT(d){
+  if(!d||typeof d!=='object'||typeof d.t!=='string'||!d.t.trim()) return null;
+  return {t:str(d.t,120),para:perfil(d.para)?d.para:'',by:str(d.by,24),at:num(d.at),done:d.done===true,doneBy:str(d.doneBy,24),doneAt:num(d.doneAt),u:num(d.u)};
 }
 const segs=p=>p.split('/').filter(Boolean);
 function setDeep(obj,parts,val){
@@ -379,6 +420,10 @@ function rebuild(){
     if(!mineRecent(id)&&(!o||o.state!==c.state||o.qty!==c.qty||o.name!==c.name||o.loja!==c.loja)) flash.add(id)}
   items=next;
   jantares=(v.jantares&&typeof v.jantares==='object')?v.jantares:{};
+  const nt=new Map();
+  for(const [id,d] of Object.entries(v.tarefas||{})){const c=cleanT(d);if(c) nt.set(id,c)}
+  if(loaded) for(const [id,c] of nt){const o=tarefas.get(id);if(!mineRecent('t:'+id)&&(!o||o.done!==c.done||o.t!==c.t||o.para!==c.para)) flash.add('t:'+id)}
+  tarefas=nt;
 }
 const mine=new Map();
 const mineRecent=id=>mine.has(id)&&Date.now()-mine.get(id)<8000;
@@ -396,6 +441,7 @@ $('tu').addEventListener('click',()=>{const u=tUndo;tUndo=null;$('toast').classL
 const url=p=>`${DB}/${BASE}${p?'/'+segs(p).map(encodeURIComponent).join('/'):''}.json`;
 function queue(op){
   if(op.p.startsWith('itens/')) mine.set(op.p.slice(6),Date.now());
+  if(op.p.startsWith('tarefas/')) mine.set('t:'+op.p.slice(8),Date.now());
   outbox.push(op);ls.set('fila',outbox);
   rebuild();render();flush();
 }
@@ -496,13 +542,13 @@ const pad=n=>String(n).padStart(2,'0');
 const diaKey=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const addDias=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const MESES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
-function fins(){
-  // a próxima sexta e sábado que ainda não passaram (ao sábado: o de hoje e a sexta de ontem), e os da semana a seguir
+const DIAS=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+function dias(){
+  // hoje e os 13 dias seguintes (os primeiros 7 à vista, os outros em "Semana seguinte")
   const hoje=new Date();hoje.setHours(12,0,0,0);
-  const dow=hoje.getDay();
-  const sex=dow===6?addDias(hoje,-1):addDias(hoje,(5-dow+7)%7);
-  return [0,7].map(n=>[addDias(sex,n),addDias(sex,n+1)]);
+  return Array.from({length:14},(_,i)=>addDias(hoje,i));
 }
+const nomeDia=(d,i)=>i===0?'Hoje':i===1?'Amanhã':DIAS[d.getDay()].replace(/^./,c=>c.toUpperCase());
 function resposta(dia,nome){const v=jantares[dia]&&jantares[dia][nome];return v&&(v.r==='sim'||v.r==='nao')?v:null}
 function responder(dia,r){
   if(!JANTAM.includes(me)) return;
@@ -523,20 +569,100 @@ function resumoDia(dia){
   if(falta.length) p.push(`falta responder: ${e(falta)}`);
   return p.join(' · ').replace(/^./,c=>c.toUpperCase());
 }
-function porResponder(){const [s,sa]=fins()[0];return JANTAM.includes(me)&&[s,sa].some(d=>!resposta(diaKey(d),me))}
+function porResponder(){return JANTAM.includes(me)&&dias().slice(0,2).some(d=>!resposta(diaKey(d),me))}
+let maisAberto=false;
+function diaHTML(d,i){
+  const dia=diaKey(d);
+  return `<div class="day"><h3>${nomeDia(d,i)}${i<2?` <small>${DIAS[d.getDay()]}, ${d.getDate()} ${MESES[d.getMonth()]}</small>`:` <small>${d.getDate()} ${MESES[d.getMonth()]}</small>`}</h3><p class="resumo">${esc(resumoDia(dia))}</p>`+
+  JANTAM.map(n=>{
+    const v=resposta(dia,n),mineRow=n===me;
+    const est=v?(v.r==='sim'?'<span class="est sim">Janta em casa</span>':'<span class="est nao">Não janta</span>'):'<span class="est">Ainda não disse</span>';
+    return `<div class="pess"><span class="quem">${avatar(n)}<span>${esc(n)}${mineRow?' (tu)':''}${v&&!mineRow?`<span class="quando">${esc(ago(v.u))}</span>`:''}</span></span>${mineRow?'':est}`+
+      (mineRow?`<div class="resp"><button type="button" data-d="${dia}" data-r="sim" aria-pressed="${v?.r==='sim'}">Janto em casa</button><button type="button" data-d="${dia}" data-r="nao" aria-pressed="${v?.r==='nao'}">Não janto</button></div>`:'')+
+      `</div>`}).join('')+`</div>`;
+}
 function renderJantar(){
   const eu=JANTAM.includes(me);
   $('jNota').hidden=eu||!me;
-  $('jNota').textContent='Aqui o Bruno e a Carolina dizem se jantam em casa na sexta e no sábado.';
-  $('jl').innerHTML=fins().map((fim,w)=>`<div class="wk"><h2>${w?'Fim de semana seguinte':'Este fim de semana'}</h2>`+fim.map((d,i)=>{
-    const dia=diaKey(d);
-    return `<div class="day"><h3>${i?'Sábado':'Sexta'}, ${d.getDate()} ${MESES[d.getMonth()]}</h3><p class="resumo">${esc(resumoDia(dia))}</p>`+
-    JANTAM.map(n=>{
-      const v=resposta(dia,n),mineRow=n===me;
-      const est=v?(v.r==='sim'?'<span class="est sim">Janta em casa</span>':'<span class="est nao">Não janta</span>'):'<span class="est">Ainda não disse</span>';
-      return `<div class="pess"><span class="quem">${avatar(n)}<span>${esc(n)}${mineRow?' (tu)':''}${v&&!mineRow?`<span class="quando">${esc(ago(v.u))}</span>`:''}</span></span>${mineRow?'':est}`+
-        (mineRow?`<div class="resp"><button type="button" data-d="${dia}" data-r="sim" aria-pressed="${v?.r==='sim'}">Janto em casa</button><button type="button" data-d="${dia}" data-r="nao" aria-pressed="${v?.r==='nao'}">Não janto</button></div>`:'')+
-        `</div>`}).join('')+`</div>`}).join('')+`</div>`).join('');
+  $('jNota').textContent='Aqui o Bruno e a Carolina dizem se jantam em casa em cada dia.';
+  const ds=dias();
+  $('jl').innerHTML=`<div class="wk"><h2>Esta semana</h2>${ds.slice(0,7).map(diaHTML).join('')}</div>`+
+    `<details class="mais"${maisAberto?' open':''}><summary>Semana seguinte</summary>${ds.slice(7).map((d,i)=>diaHTML(d,i+7)).join('')}</details>`;
+}
+$('jl').addEventListener('toggle',e=>{if(e.target.matches('details.mais')) maisAberto=e.target.open},true);
+
+// ---------- tarefas ----------
+let paraNova='';
+function drawPara(){$('tpara').innerHTML=[{nome:'',label:'Qualquer um'},...PERFIS.map(p=>({nome:p.nome,label:p.nome}))].map(p=>`<button type="button" role="radio" aria-checked="${p.nome===paraNova}" data-p="${esc(p.nome)}">${p.nome?avatar(p.nome):''}${esc(p.label)}</button>`).join('')}
+drawPara();
+$('tpara').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b) return;paraNova=b.dataset.p;drawPara()});
+$('tepara').innerHTML='<option value="">Qualquer um</option>'+PERFIS.map(p=>`<option value="${esc(p.nome)}">${esc(p.nome)}</option>`).join('');
+const tPut=(id,d)=>queue({p:'tarefas/'+id,k:'put',d:{...d,u:Date.now()}});
+const tPatch=(id,d)=>queue({p:'tarefas/'+id,k:'patch',d:{...d,u:Date.now()}});
+$('tf').addEventListener('submit',e=>{
+  e.preventDefault();
+  let t=$('tnm').value.trim();if(!t){$('tnm').focus();return}
+  t=t.charAt(0).toUpperCase()+t.slice(1);
+  const id='t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  const para=paraNova;paraNova='';drawPara();$('tpara').scrollLeft=0;
+  $('tnm').value='';$('tnm').focus();
+  tPut(id,{t,para,by:me,at:Date.now(),done:false});
+  toast(para?`Tarefa pedida a ${para}.`:'Tarefa pedida.');
+});
+function feito(id){
+  const x=tarefas.get(id);if(!x) return;
+  tPatch(id,{done:true,doneBy:me,doneAt:Date.now()});
+  toast('Feito! Obrigado.',()=>tPatch(id,{done:false}));
+}
+let editT=null;
+function openEditT(id){const x=tarefas.get(id);if(!x) return;editT=id;$('tenm').value=x.t;$('tepara').value=x.para;$('dlgT').showModal()}
+$('tecan').addEventListener('click',()=>$('dlgT').close());
+$('tef').addEventListener('submit',e=>{
+  e.preventDefault();const id=editT,x=tarefas.get(id);$('dlgT').close();if(!x) return;
+  const p={t:$('tenm').value.trim()||x.t,para:$('tepara').value};
+  if(p.t!==x.t||p.para!==x.para) tPatch(id,p);
+});
+$('tedel').addEventListener('click',()=>{
+  const id=editT,x=tarefas.get(id);$('dlgT').close();if(!x) return;
+  const copy={...x};queue({p:'tarefas/'+id,k:'del'});
+  toast('Tarefa apagada.',()=>tPut(id,copy));
+});
+$('tl').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-a]');if(!b) return;
+  const id=b.closest('[data-tid]').dataset.tid;
+  if(b.dataset.a==='f') feito(id); else if(b.dataset.a==='te') openEditT(id);
+});
+$('td').addEventListener('click',e=>{
+  const b=e.target.closest('button.back');if(!b) return;
+  const id=b.closest('[data-tid]').dataset.tid,x=tarefas.get(id);if(!x) return;
+  tPatch(id,{done:false});toast('A tarefa voltou para a lista.');
+});
+const abertas=()=>[...tarefas].map(([id,v])=>({id,...v})).filter(x=>!x.done);
+const paraMim=x=>x.para===me||!x.para;
+function tRow(x){
+  const meta=[x.by&&('pedido por '+avatar(x.by)+esc(x.by)+' · '+esc(ago(x.at))),x.para&&x.para!==me&&('para '+avatar(x.para)+esc(x.para))].filter(Boolean).join(' · ');
+  return `<li class="row${flash.has('t:'+x.id)?' flash':''}" data-tid="${esc(x.id)}">
+    <button class="chk" data-a="f" aria-label="Marcar como feito: ${esc(x.t)}"><i>${CHECK}</i></button>
+    <div class="txt"><span class="nm">${esc(x.t)}</span><span class="mt">${meta}</span></div>
+    <button class="ed" data-a="te" aria-label="Editar tarefa: ${esc(x.t)}">${PEN}</button></li>`;
+}
+function renderTarefas(){
+  const ab=abertas().sort((a,b)=>b.at-a.at);
+  const grupos=[['Para ti',ab.filter(x=>me&&x.para===me)],['Para qualquer um',ab.filter(x=>!x.para)],['Para os outros',ab.filter(x=>x.para&&x.para!==me)]].filter(g=>g[1].length);
+  $('tl').innerHTML=grupos.map(([t,l])=>`<h2 class="sec">${t}</h2><ul>${l.map(tRow).join('')}</ul>`).join('');
+  $('tEmpty').hidden=!loaded||ab.length>0;
+  const fe=[...tarefas].map(([id,v])=>({id,...v})).filter(x=>x.done).sort((a,b)=>b.doneAt-a.doneAt).slice(0,15);
+  $('tFeito').hidden=!fe.length;
+  $('td').innerHTML=fe.map(x=>`<li class="hrow" data-tid="${esc(x.id)}"><div class="txt"><span class="nm">${esc(x.t)}</span><span class="mt">${[x.doneBy&&('feito por '+avatar(x.doneBy)+esc(x.doneBy)),esc(ago(x.doneAt))].filter(Boolean).join(' · ')}</span></div><button class="back" type="button">Voltar a pôr</button></li>`).join('');
+}
+
+// limpeza: tarefas feitas há mais de 30 dias e jantares de há mais de 2 semanas saem da base de dados
+let limpo=false;
+function limpar(){
+  if(limpo) return;limpo=true;
+  const t30=Date.now()-30*864e5,velho=diaKey(addDias(new Date(),-14));
+  for(const [id,d] of Object.entries(server.tarefas||{})){const x=cleanT(d);if(x&&x.done&&x.doneAt&&x.doneAt<t30) queue({p:'tarefas/'+id,k:'del'})}
+  for(const dia of Object.keys(server.jantares||{})) if(/^\d{4}-\d{2}-\d{2}$/.test(dia)&&dia<velho) queue({p:'jantares/'+dia,k:'del'});
 }
 
 // ---------- quem és (perfis fixos) ----------
@@ -571,12 +697,17 @@ function render(){
   const nf=$('nFalta'),bf=$('bFalta');
   nf.hidden=bf.hidden=!open.length;nf.textContent=bf.textContent=open.length;
   $('nJantar').hidden=!porResponder();
+  const ab=abertas(),minhas=ab.filter(paraMim).length;
+  $('nTarefa').hidden=!minhas;$('nTarefa').textContent=minhas;
 
   if(loaded){
     if(aba==='jantar'){
-      const [s,sa]=fins()[0];
+      const [h,am]=dias();
       const lc=t=>/^(Os|Nenhum|Falta)/.test(t)?t.charAt(0).toLowerCase()+t.slice(1):t;
-      $('sum').textContent=`Sexta: ${lc(resumoDia(diaKey(s)))}. Sábado: ${lc(resumoDia(diaKey(sa)))}.`;
+      $('sum').textContent=`Hoje: ${lc(resumoDia(diaKey(h)))}. Amanhã: ${lc(resumoDia(diaKey(am)))}.`;
+    }else if(aba==='tarefas'){
+      const pt=ab.filter(x=>me&&x.para===me).length;
+      $('sum').textContent=!ab.length?'Não há nada por fazer.':`${ab.length} por fazer`+(pt?` · ${pt} para ti`:'');
     }else $('sum').textContent=!open.length?'Não falta nada.':`${need} por comprar`+(cart?` · ${cart} no carrinho`:'');
   }
 
@@ -614,6 +745,7 @@ function render(){
   flash.clear();
 
   if(aba==='jantar') renderJantar();
+  if(aba==='tarefas') renderTarefas();
 
   $('bn').textContent=cart===1?'1 artigo no carrinho':`${cart} artigos no carrinho`;
   $('bar').classList.toggle('show',cart>0&&aba==='compras'&&vista==='falta');
@@ -640,7 +772,7 @@ function onStream(kind,ev){
   }
   const first=!loaded;loaded=true;
   rebuild();render();liveLabel();
-  if(first){$('note').textContent='';if(!me) askWho()}
+  if(first){$('note').textContent='';if(!me) askWho();setTimeout(limpar,3000)}
 }
 function connect(){
   if(es) es.close();
@@ -692,7 +824,7 @@ async function verVersao(){
   try{
     const r=await fetch('versao.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok) return;
     const v=(await r.text()).trim();
-    if(v&&v!==APP_VER&&!$('dlg').open&&!$('who').open&&!$('nm').value) location.replace(location.pathname+'?v='+v);
+    if(v&&v!==APP_VER&&!$('dlg').open&&!$('dlgT').open&&!$('who').open&&!$('nm').value&&!$('tnm').value) location.replace(location.pathname+'?v='+v);
   }catch(_){}
 }
 setInterval(verVersao,5*60*1000);
