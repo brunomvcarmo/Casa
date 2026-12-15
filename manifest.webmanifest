@@ -1,15 +1,28 @@
 {
-  "name": "Lista de compras",
-  "short_name": "Compras",
-  "description": "Lista de compras da família, ao vivo em todos os telemóveis.",
+  "name": "Casa — compras e jantares",
+  "short_name": "Casa",
+  "description": "Lista de compras e jantares da família, ao vivo em todos os telemóveis.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#d8392b",
   "theme_color": "#d8392b",
   "icons": [
-    {"src": "icones/icone-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "icones/icone-512.png", "sizes": "512x512", "type": "image/png"},
-    {"src": "icones/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "icones/icone-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icones/icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icones/icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
