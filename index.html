@@ -199,7 +199,7 @@ dialog input,dialog select{height:46px;border:1.5px solid var(--line);border-rad
 <script>
 {
 // ---------- configuração ----------
-const APP_VER='20261215171609';   // escrita por scripts/versao.py a cada publicação (igual a versao.txt)
+const APP_VER='20261215171801';   // escrita por scripts/versao.py a cada publicação (igual a versao.txt)
 const DB=window.__DB||'https://fora-da-caixa-b1efa-default-rtdb.europe-west1.firebasedatabase.app';
 const BASE='compras/familia/itens';   // tudo da lista fica aqui no Firebase
 const KEY='compras-';                 // prefixo do localStorage
@@ -494,7 +494,21 @@ function connect(){
   es.addEventListener('patch',e=>onStream('patch',e));
   es.addEventListener('keep-alive',()=>{lastMsg=Date.now()});
   es.addEventListener('cancel',()=>{esOpen=false;liveLabel();$('note').textContent='O Firebase recusou a ligação à lista (regras da base de dados).'});
-  es.onerror=()=>{esOpen=false;liveLabel()};   // o EventSource volta a ligar sozinho
+  es.onerror=()=>{esOpen=false;liveLabel();if(!loaded) checkAccess()};   // o EventSource volta a ligar sozinho
+}
+// se o streaming falha antes de chegar alguma coisa, ver se é o Firebase a recusar (regras)
+let checking=false;
+async function checkAccess(){
+  if(checking) return;checking=true;
+  try{
+    const r=await fetch(url()+'?shallow=true',{cache:'no-store'});
+    if(r.status===401||r.status===403){
+      $('sum').textContent='Lista bloqueada';
+      $('lt').textContent='O Firebase recusou o acesso';
+      $('note').textContent='A base de dados ainda não deixa usar a lista de compras: falta acrescentar a parte "compras" nas regras do Firebase. Quando estiver feito, a lista aparece sozinha.';
+    }
+  }catch(_){}
+  setTimeout(()=>{checking=false},15000);
 }
 // sem streaming (browser antigo): ler de 5 em 5 s
 async function poll(){
