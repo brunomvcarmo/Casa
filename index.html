@@ -109,6 +109,28 @@ dialog input,dialog select{height:46px;border:1.5px solid var(--line);border-rad
 .acts button{height:46px;border-radius:10px;padding:0 16px;font-weight:700;border:1.5px solid var(--line);background:none}
 .acts .pri{background:var(--red);border-color:var(--red);color:#fff;margin-inline-start:auto}
 .acts .del{color:var(--red)}
+.lojas,.filtro{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:2px 16px}
+.lojas::-webkit-scrollbar,.filtro::-webkit-scrollbar{display:none}
+.lojas{flex-basis:calc(100% + 32px)}
+.lojas>*,.filtro>*{flex:none}
+.lojas::before{content:"Onde:";font-size:14px;font-weight:600;margin-inline-end:2px;flex:none}
+.lojas button,.filtro button{height:40px;border-radius:999px;padding:0 13px;white-space:nowrap;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.lojas button{border:1.5px solid rgb(255 255 255/.55);background:none;color:#fff}
+.lojas button[aria-checked=true]{background:#fff;color:#1c1a18;border-color:#fff}
+.filtro{margin-top:18px}
+.filtro::before{content:"Vou ao:";font-size:14px;font-weight:600;color:var(--mut);margin-inline-end:2px;flex:none}
+.filtro button{border:1.5px solid var(--line);background:none}
+.filtro button[aria-checked=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lj{width:10px;height:10px;border-radius:3px;flex:none;display:inline-block}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;border-radius:6px;padding:1px 7px;margin-inline-end:6px;color:#fff;vertical-align:1px}
+#esc{margin:8px 0 0;font-size:14px;color:var(--mut)}
+.av{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;color:#fff;font-size:10px;font-weight:800;line-height:1;vertical-align:-1px;margin:0 3px 0 1px}
+.perfis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.perfis button{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:16px 8px;display:grid;justify-items:center;gap:8px;font-weight:700;font-size:17px}
+.perfis button[aria-current=true]{border-color:var(--ink)}
+.perfis .av{width:56px;height:56px;font-size:24px;margin:0}
+#eu{display:inline-flex;align-items:center;gap:6px;padding-inline-start:6px}
+#eu .av{width:28px;height:28px;font-size:13px;margin:0;box-shadow:0 0 0 2px #fff}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -123,6 +145,7 @@ dialog input,dialog select{height:46px;border:1.5px solid var(--line);border-rad
       <input id="qt" placeholder="Qtd." aria-label="Quantidade" maxlength="20">
       <select id="ct" aria-label="Secção"></select>
       <button id="go" type="submit">Adicionar</button>
+      <div class="lojas" id="lj" role="radiogroup" aria-label="Onde comprar"></div>
     </form>
   </div>
 </header>
@@ -130,6 +153,8 @@ dialog input,dialog select{height:46px;border:1.5px solid var(--line);border-rad
 <main class="wrap">
   <div id="inst" hidden><p id="instT"></p><button id="instOk" class="pri" type="button" hidden>Instalar</button><button id="instX" type="button">Fechar</button></div>
   <p id="note"></p>
+  <div id="fl" class="filtro" role="radiogroup" aria-label="Vou ao"></div>
+  <p id="esc" hidden></p>
   <div id="list"></div>
   <div id="empty" hidden><b>Não falta nada</b>Quando alguém der pela falta de alguma coisa, é só escrevê-la lá em cima.</div>
   <details id="hist" hidden>
@@ -154,6 +179,7 @@ dialog input,dialog select{height:46px;border:1.5px solid var(--line);border-rad
     <label>Quantidade<input id="eqt" maxlength="20" placeholder="Ex.: 2, 1 kg, pack de 6"></label>
     <label>Nota<input id="ent" maxlength="120" placeholder="Ex.: marca X, sem lactose"></label>
     <label>Secção<select id="ect"></select></label>
+    <label>Onde comprar<select id="elj"></select></label>
     <div class="acts">
       <button type="button" class="del" id="edel">Remover</button>
       <button type="button" id="ecan">Cancelar</button>
@@ -165,17 +191,15 @@ dialog input,dialog select{height:46px;border:1.5px solid var(--line);border-rad
 <dialog id="who">
   <form method="dialog" id="wf">
     <h3>Quem és?</h3>
-    <p>Para a família saber quem pediu e quem comprou cada coisa. Só fica guardado neste telemóvel.</p>
-    <div class="chips" id="wch"></div>
-    <label>O teu nome<input id="wnm" maxlength="24" required placeholder="Ex.: Mãe, João"></label>
-    <div class="acts"><button type="submit" class="pri">Entrar</button></div>
+    <p>Escolhe o teu perfil. Assim a família vê quem pediu e quem comprou cada coisa. Fica guardado neste telemóvel.</p>
+    <div class="perfis" id="wch"></div>
   </form>
 </dialog>
 
 <script>
 {
 // ---------- configuração ----------
-const APP_VER='20261215170919';   // escrita por scripts/versao.py a cada publicação (igual a versao.txt)
+const APP_VER='20261215171609';   // escrita por scripts/versao.py a cada publicação (igual a versao.txt)
 const DB=window.__DB||'https://fora-da-caixa-b1efa-default-rtdb.europe-west1.firebasedatabase.app';
 const BASE='compras/familia/itens';   // tudo da lista fica aqui no Firebase
 const KEY='compras-';                 // prefixo do localStorage
@@ -195,6 +219,12 @@ const CATS=[
 ].map(([id,label,col,w])=>({id,label,col,words:w?w.split(' '):[]}));
 const PHR=[['papel higienico','higiene'],['pasta de dentes','higiene'],['gel de banho','higiene'],['papel de cozinha','limpeza'],['rolo de cozinha','limpeza'],['sacos do lixo','limpeza'],['saco do lixo','limpeza'],['amaciador de cabelo','higiene'],['feijao verde','fruta'],['ice tea','bebidas'],['limpa vidros','limpeza'],['leite de coco','mercearia'],['agua sanitaria','limpeza'],['lava loica','limpeza'],['detergente da loica','limpeza']];
 const catById=Object.fromEntries(CATS.map(c=>[c.id,c]));
+// perfis da família (o nome é o que fica gravado em "by"/"boughtBy")
+const PERFIS=[['Bruno','#2f7fc1'],['Carolina','#d4508c'],['Mãe','#7b4bb7'],['Pai','#1f9aa8']].map(([nome,cor])=>({nome,cor}));
+const perfil=n=>PERFIS.find(p=>p.nome===n);
+// lojas (id gravado em "loja"; '' = qualquer uma)
+const LOJAS=[['mercadona','Mercadona','#00843d'],['pingodoce','Pingo Doce','#e2731a'],['lidl','Lidl','#0050aa']].map(([id,label,cor])=>({id,label,cor}));
+const lojaById=Object.fromEntries(LOJAS.map(l=>[l.id,l]));
 const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function guess(name){
@@ -212,6 +242,7 @@ function ago(t){
   const h=Math.round(m/60); if(h<24) return 'há '+h+' h';
   const d=Math.round(h/24); if(d===1) return 'ontem'; return 'há '+d+' dias';
 }
+const avatar=n=>{const p=perfil(n);return `<span class="av" style="background:${p?p.cor:'#7d756c'}">${esc((n||'?').charAt(0))}</span>`};
 const ls={get(k,d){try{const v=localStorage.getItem(KEY+k);return v==null?d:JSON.parse(v)}catch(_){return d}},
           set(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(_){}}};
 
@@ -219,6 +250,14 @@ const $=id=>document.getElementById(id);
 const opts=CATS.map(c=>`<option value="${c.id}">${esc(c.label)}</option>`).join('');
 $('ct').innerHTML='<option value="">Secção automática</option>'+opts;
 $('ect').innerHTML=opts;
+$('elj').innerHTML='<option value="">Qualquer uma</option>'+LOJAS.map(l=>`<option value="${l.id}">${esc(l.label)}</option>`).join('');
+const lojaBtns=(sel,todas)=>[{id:'',label:todas},...LOJAS].map(l=>`<button type="button" role="radio" aria-checked="${l.id===sel}" data-l="${l.id}">${l.id?`<span class="lj" style="background:${l.cor}"></span>`:''}${esc(l.label)}</button>`).join('');
+let lojaNova='',filtro=localStorage.getItem('compras-filtro')||'';
+if(filtro&&!lojaById[filtro]) filtro='';
+function drawLojas(){$('lj').innerHTML=lojaBtns(lojaNova,'Qualquer');$('fl').innerHTML=lojaBtns(filtro,'Todas')}
+drawLojas();
+$('lj').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b) return;lojaNova=b.dataset.l;drawLojas()});
+$('fl').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b) return;filtro=b.dataset.l;try{localStorage.setItem('compras-filtro',filtro)}catch(_){}drawLojas();render()});
 
 // ---------- estado ----------
 // server = o que o Firebase tem (vem pelo streaming); outbox = alterações deste telemóvel ainda por gravar.
@@ -234,7 +273,7 @@ function clean(d){
   if(!d||typeof d!=='object'||typeof d.name!=='string'||!d.name.trim()) return null;
   return {name:str(d.name,80),qty:str(d.qty,20),note:str(d.note,120),cat:catById[d.cat]?d.cat:'outros',
     state:STATES.includes(d.state)?d.state:'need',by:str(d.by,24),at:num(d.at),
-    boughtAt:num(d.boughtAt),boughtBy:str(d.boughtBy,24),u:num(d.u)};
+    boughtAt:num(d.boughtAt),boughtBy:str(d.boughtBy,24),loja:lojaById[d.loja]?d.loja:'',u:num(d.u)};
 }
 function rebuild(){
   const v={};
@@ -306,13 +345,15 @@ $('add').addEventListener('submit',e=>{
   const id=slug(name)||('i'+Date.now().toString(36));
   const cur=items.get(id);
   $('nm').value='';$('qt').value='';$('ct').value='';$('nm').focus();
+  const loja=lojaNova;lojaNova='';drawLojas();
   if(cur&&cur.state!=='bought'){
-    if(qty&&qty!==cur.qty) patch(id,{qty});
-    toast(`${cur.name} já estava na lista${qty&&qty!==cur.qty?' — quantidade atualizada':''}.`);
+    const p={};if(qty&&qty!==cur.qty) p.qty=qty;if(loja&&loja!==cur.loja) p.loja=loja;
+    if(Object.keys(p).length) patch(id,p);
+    toast(`${cur.name} já estava na lista${Object.keys(p).length?' — atualizado':''}.`);
     return;
   }
   const cat=$('ct').value||(cur&&cur.cat)||guess(name);
-  put(id,{name,qty,note:'',cat,state:'need',by:me,at:Date.now()});
+  put(id,{name,qty,note:'',cat,loja,state:'need',by:me,at:Date.now()});
 });
 function toggle(id){
   const it=items.get(id);if(!it) return;
@@ -336,15 +377,15 @@ function readd(id){
 let editing=null;
 function openEdit(id){
   const it=items.get(id);if(!it) return;editing=id;
-  $('enm').value=it.name;$('eqt').value=it.qty;$('ent').value=it.note;$('ect').value=it.cat;
+  $('enm').value=it.name;$('eqt').value=it.qty;$('ent').value=it.note;$('ect').value=it.cat;$('elj').value=it.loja;
   $('dlg').showModal();
 }
 $('ecan').addEventListener('click',()=>$('dlg').close());
 $('ef').addEventListener('submit',e=>{
   e.preventDefault();
   const id=editing,it=items.get(id);$('dlg').close();if(!it) return;
-  const p={name:$('enm').value.trim()||it.name,qty:$('eqt').value.trim(),note:$('ent').value.trim(),cat:$('ect').value};
-  if(['name','qty','note','cat'].some(k=>it[k]!==p[k])) patch(id,p);
+  const p={name:$('enm').value.trim()||it.name,qty:$('eqt').value.trim(),note:$('ent').value.trim(),cat:$('ect').value,loja:$('elj').value};
+  if(['name','qty','note','cat','loja'].some(k=>it[k]!==p[k])) patch(id,p);
 });
 $('edel').addEventListener('click',()=>{
   const id=editing,it=items.get(id);$('dlg').close();if(!it) return;
@@ -361,21 +402,20 @@ $('hl').addEventListener('click',e=>{
   const b=e.target.closest('button.back');if(b) readd(b.closest('[data-id]').dataset.id);
 });
 
-// ---------- quem és ----------
+// ---------- quem és (perfis fixos) ----------
 function askWho(){
-  const seen=[...new Set([...items.values()].flatMap(i=>[i.by,i.boughtBy]).filter(Boolean))].slice(0,8);
-  $('wch').innerHTML=seen.map(n=>`<button type="button" data-n="${esc(n)}">${esc(n)}</button>`).join('');
-  $('wnm').value=me;
+  $('wch').innerHTML=PERFIS.map(p=>`<button type="button" data-n="${esc(p.nome)}" aria-current="${p.nome===me}">${avatar(p.nome)}${esc(p.nome)}</button>`).join('');
   $('who').showModal();
 }
-$('wch').addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(b){$('wnm').value=b.dataset.n;$('wf').requestSubmit()}});
-$('wf').addEventListener('submit',e=>{
-  e.preventDefault();const n=$('wnm').value.trim();if(!n) return;
-  me=n.charAt(0).toUpperCase()+n.slice(1);ls.set('nome',me);$('who').close();showMe();
+$('wch').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-n]');if(!b||!perfil(b.dataset.n)) return;
+  me=b.dataset.n;ls.set('nome',me);$('who').close();showMe();render();
 });
-$('who').addEventListener('cancel',e=>{if(!me) e.preventDefault()});
-function showMe(){$('eu').hidden=!me;$('eu').textContent=me;}
+$('wf').addEventListener('submit',e=>e.preventDefault());
+$('who').addEventListener('cancel',e=>{if(!perfil(me)) e.preventDefault()});
+function showMe(){const ok=!!perfil(me);$('eu').hidden=!ok;$('eu').innerHTML=ok?avatar(me)+esc(me):'';$('eu').setAttribute('aria-label','Perfil: '+me+'. Mudar de perfil')}
 $('eu').addEventListener('click',askWho);
+if(!perfil(me)) me='';   // nomes antigos escritos à mão: escolher um perfil
 
 // ---------- desenhar ----------
 const CHECK='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
@@ -386,11 +426,17 @@ function render(){
   const cart=open.filter(i=>i.state==='cart').length,need=open.length-cart;
   if(loaded) $('sum').textContent=!open.length?'Está tudo comprado.':`${need} por comprar`+(cart?` · ${cart} no carrinho`:'');
   const fa=document.activeElement,fk=fa&&fa.closest&&fa.closest('#list [data-id]')?[fa.closest('[data-id]').dataset.id,fa.dataset.a]:null;
-  const groups=CATS.map(c=>({c,rows:open.filter(i=>i.cat===c.id)
+  const vis=filtro?open.filter(i=>!i.loja||i.loja===filtro):open;
+  const fora=open.length-vis.length;
+  $('fl').hidden=!loaded||!open.length;
+  $('esc').hidden=!fora;
+  $('esc').textContent=fora===1?'1 artigo é para outra loja e está escondido.':`${fora} artigos são para outras lojas e estão escondidos.`;
+  const groups=CATS.map(c=>({c,rows:vis.filter(i=>i.cat===c.id)
     .sort((a,b)=>(a.state==='cart')-(b.state==='cart')||a.at-b.at)})).filter(g=>g.rows.length);
   $('list').innerHTML=groups.map(g=>`<section class="cat"><h2><span class="dot" style="background:${g.c.col}"></span>${esc(g.c.label)}</h2><ul>`+
     g.rows.map(i=>{
-      const on=i.state==='cart',meta=[i.note,i.by&&('pedido por '+i.by)].filter(Boolean).map(esc).join(' · ');
+      const on=i.state==='cart',L=lojaById[i.loja];
+      const meta=(L?`<span class="tag" style="background:${L.cor}">${esc(L.label)}</span>`:'')+[i.note&&esc(i.note),i.by&&('pedido por '+avatar(i.by)+esc(i.by))].filter(Boolean).join(' · ');
       return `<li class="row${on?' on':''}${flash.has(i.id)?' flash':''}" data-id="${esc(i.id)}">
         <button class="chk" data-a="t" aria-pressed="${on}" aria-label="${on?'Tirar do carrinho':'Pôr no carrinho'}: ${esc(i.name)}"><i>${CHECK}</i></button>
         <button class="txt" data-a="t" tabindex="-1"><span class="nm">${esc(i.name)}${i.qty?`<span class="qty">${esc(i.qty)}</span>`:''}</span><span class="mt">${meta}</span></button>
@@ -403,7 +449,7 @@ function render(){
   const hist=all.filter(i=>i.state==='bought').sort((a,b)=>b.boughtAt-a.boughtAt).slice(0,40);
   $('hist').hidden=!hist.length;
   $('hist').querySelector('summary').textContent=`Comprado recentemente (${hist.length})`;
-  $('hl').innerHTML=hist.map(i=>`<li class="hrow" data-id="${esc(i.id)}"><div class="txt"><span class="nm">${esc(i.name)}</span><span class="mt">${esc([i.boughtBy&&('comprado por '+i.boughtBy),ago(i.boughtAt)].filter(Boolean).join(' · '))}</span></div><button class="back" type="button">Voltar à lista</button></li>`).join('');
+  $('hl').innerHTML=hist.map(i=>`<li class="hrow" data-id="${esc(i.id)}"><div class="txt"><span class="nm">${esc(i.name)}</span><span class="mt">${[i.boughtBy&&('comprado por '+avatar(i.boughtBy)+esc(i.boughtBy)),esc(ago(i.boughtAt))].filter(Boolean).join(' · ')}</span></div><button class="back" type="button">Voltar à lista</button></li>`).join('');
 
   $('bn').textContent=cart===1?'1 artigo no carrinho':`${cart} artigos no carrinho`;
   $('bar').classList.toggle('show',cart>0);
