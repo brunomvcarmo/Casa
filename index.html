@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Compras</title>
+<meta name="description" content="Lista de compras da família, ao vivo em todos os telemóveis.">
+<meta name="theme-color" content="#d8392b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Compras">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/icone-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icones/icone-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141211);--ink:light-dark(#1c1a18,#f3efe9);--mut:light-dark(#6b645c,#a8a096);
+--line:light-dark(#ece7e0,#2b2724);--card:light-dark(#f7f4f0,#1e1b19);
+--red:light-dark(#d8392b,#a92b20);
+--grn:light-dark(#2e8b57,#55b680);--yel:#ffcf33;--yeli:#1c1a18}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--red)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left))}
+[hidden]{display:none!important}
+
+header{background:var(--red);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 0 22px}
+.top{display:flex;align-items:center;gap:12px}
+h1{font-size:clamp(32px,7vw,48px);line-height:1.05;margin:6px 0 4px;font-weight:800;flex:1}
+#eu{border:1.5px solid rgb(255 255 255/.5);background:none;color:#fff;border-radius:999px;height:40px;padding:0 14px;font-weight:600;font-size:14px}
+#sum{margin:0 0 6px;font-size:17px;opacity:.92}
+#live{display:flex;align-items:center;gap:8px;margin:0 0 14px;font-size:14px;font-weight:600}
+.pulse{width:9px;height:9px;border-radius:50%;background:#7dffb0;flex:none}
+#live.on .pulse{animation:pulse 2s infinite}
+#live.off .pulse{background:#ffd0c8}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgb(125 255 176/.7)}70%{box-shadow:0 0 0 8px rgb(125 255 176/0)}100%{box-shadow:0 0 0 0 rgb(125 255 176/0)}}
+form#add{display:flex;flex-wrap:wrap;gap:8px}
+form#add input,form#add select{height:48px;border:0;border-radius:12px;padding:0 14px;font-size:16px;background:#fff;color:#1c1a18}
+#nm{flex:1 1 220px}
+#qt{flex:0 1 110px}
+#ct{flex:1 1 150px}
+#go{height:48px;border:0;border-radius:12px;padding:0 20px;background:var(--yel);color:var(--yeli);font-weight:800;flex:0 0 auto}
+
+#inst{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:var(--card);font-size:15px;display:flex;gap:10px;align-items:center}
+#inst p{margin:0;flex:1}
+#inst button{border:0;background:none;color:var(--mut);height:40px;padding:0 8px;font-weight:600}
+#inst .pri{background:var(--red);color:#fff;border-radius:10px;padding:0 14px}
+#note{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:var(--card);color:var(--mut);font-size:15px}
+#note:empty{display:none}
+main{padding-bottom:140px}
+section.cat{margin-top:22px}
+section.cat h2{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--mut);margin:0 0 4px}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+ul{list-style:none;margin:0;padding:0}
+.row{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line);min-height:60px}
+.chk{flex:none;width:44px;height:44px;border:0;background:none;display:grid;place-items:center;padding:0}
+.chk i{width:26px;height:26px;border-radius:50%;border:2.5px solid var(--mut);display:grid;place-items:center;transition:background .15s,border-color .15s}
+.chk svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:3.2;opacity:0}
+.on .chk i{background:var(--grn);border-color:var(--grn)}
+.on .chk svg{opacity:1}
+.txt{flex:1;border:0;background:none;text-align:start;padding:8px 0;display:flex;flex-direction:column}
+.nm{font-size:18px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+.mt{font-size:14px;color:var(--mut);overflow-wrap:anywhere}
+.mt:empty{display:none}
+.on .nm{text-decoration:line-through;text-decoration-thickness:2px;color:var(--mut)}
+.ed{flex:none;width:44px;height:44px;border:0;background:none;border-radius:10px;display:grid;place-items:center;color:var(--mut)}
+.ed svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
+.qty{display:inline-block;background:var(--card);border-radius:6px;padding:0 6px;margin-inline-start:6px;font-size:15px;font-weight:600;color:var(--ink);vertical-align:1px}
+.flash{animation:flash 1.6s ease-out}
+@keyframes flash{0%{background:color-mix(in srgb,var(--yel) 55%,transparent)}100%{background:transparent}}
+
+#empty{text-align:center;padding:48px 16px;color:var(--mut)}
+#empty b{display:block;font-size:22px;color:var(--ink);margin-bottom:4px}
+details#hist{margin-top:36px;border-top:2px solid var(--line);padding-top:6px}
+details#hist summary{cursor:pointer;padding:12px 0;font-weight:600;font-size:17px}
+.hrow{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:8px 0}
+.hrow .txt{padding:0}
+.hrow .nm{font-size:16px}
+.back{flex:none;height:40px;border:1.5px solid var(--line);background:none;border-radius:10px;padding:0 12px;font-weight:600;font-size:14px}
+
+#bar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:var(--bg);transform:translateY(110%);transition:transform .2s;z-index:5;padding-bottom:env(safe-area-inset-bottom)}
+#bar.show{transform:none}
+#bar .wrap{display:flex;align-items:center;gap:12px;padding-block:12px}
+#bar p{margin:0;flex:1;font-weight:600}
+#done{height:48px;border:0;border-radius:12px;padding:0 22px;background:var(--yel);color:var(--yeli);font-weight:800;font-size:17px}
+
+#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 10px 10px 16px;display:flex;gap:12px;align-items:center;transition:.2s;z-index:6;width:max-content;max-width:calc(100% - 32px);box-shadow:0 6px 24px rgb(0 0 0/.25)}
+#toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#toast button{border:0;background:none;color:var(--yel);font-weight:800;height:40px;padding:0 10px}
+#toast button:empty{display:none}
+
+dialog{border:0;border-radius:16px;padding:0;width:min(440px,calc(100% - 32px));background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgb(0 0 0/.45)}
+dialog form{padding:20px;display:grid;gap:12px}
+dialog h3{margin:0;font-size:22px}
+dialog p{margin:0;color:var(--mut)}
+dialog label{display:grid;gap:4px;font-size:14px;color:var(--mut);font-weight:600}
+dialog input,dialog select{height:46px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;font-size:16px;background:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{height:40px;border-radius:999px;border:1.5px solid var(--line);background:none;padding:0 14px;font-weight:600}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.acts button{height:46px;border-radius:10px;padding:0 16px;font-weight:700;border:1.5px solid var(--line);background:none}
+.acts .pri{background:var(--red);border-color:var(--red);color:#fff;margin-inline-start:auto}
+.acts .del{color:var(--red)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top"><h1>Lista de compras</h1><button id="eu" type="button" hidden></button></div>
+    <p id="sum">A carregar a lista…</p>
+    <p id="live" class="off"><span class="pulse"></span><span id="lt">A ligar…</span></p>
+    <form id="add" autocomplete="off">
+      <input id="nm" placeholder="O que falta? Ex.: leite" aria-label="Artigo" maxlength="80" enterkeyhint="done">
+      <input id="qt" placeholder="Qtd." aria-label="Quantidade" maxlength="20">
+      <select id="ct" aria-label="Secção"></select>
+      <button id="go" type="submit">Adicionar</button>
+    </form>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="inst" hidden><p id="instT"></p><button id="instOk" class="pri" type="button" hidden>Instalar</button><button id="instX" type="button">Fechar</button></div>
+  <p id="note"></p>
+  <div id="list"></div>
+  <div id="empty" hidden><b>Não falta nada</b>Quando alguém der pela falta de alguma coisa, é só escrevê-la lá em cima.</div>
+  <details id="hist" hidden>
+    <summary>Comprado recentemente</summary>
+    <ul id="hl"></ul>
+  </details>
+</main>
+
+<div id="bar" aria-live="polite">
+  <div class="wrap">
+    <p id="bn"></p>
+    <button id="done" type="button">Já comprei</button>
+  </div>
+</div>
+
+<div id="toast" role="status"><span id="tt"></span><button id="tu" type="button"></button></div>
+
+<dialog id="dlg">
+  <form method="dialog" id="ef">
+    <h3>Editar artigo</h3>
+    <label>Artigo<input id="enm" maxlength="80" required></label>
+    <label>Quantidade<input id="eqt" maxlength="20" placeholder="Ex.: 2, 1 kg, pack de 6"></label>
+    <label>Nota<input id="ent" maxlength="120" placeholder="Ex.: marca X, sem lactose"></label>
+    <label>Secção<select id="ect"></select></label>
+    <div class="acts">
+      <button type="button" class="del" id="edel">Remover</button>
+      <button type="button" id="ecan">Cancelar</button>
+      <button type="submit" class="pri">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="who">
+  <form method="dialog" id="wf">
+    <h3>Quem és?</h3>
+    <p>Para a família saber quem pediu e quem comprou cada coisa. Só fica guardado neste telemóvel.</p>
+    <div class="chips" id="wch"></div>
+    <label>O teu nome<input id="wnm" maxlength="24" required placeholder="Ex.: Mãe, João"></label>
+    <div class="acts"><button type="submit" class="pri">Entrar</button></div>
+  </form>
+</dialog>
+
+<script>
+{
+// ---------- configuração ----------
+const APP_VER='20261215170919';   // escrita por scripts/versao.py a cada publicação (igual a versao.txt)
+const DB=window.__DB||'https://fora-da-caixa-b1efa-default-rtdb.europe-west1.firebasedatabase.app';
+const BASE='compras/familia/itens';   // tudo da lista fica aqui no Firebase
+const KEY='compras-';                 // prefixo do localStorage
+
+// ---------- secções e palpite automático ----------
+const CATS=[
+ ['fruta','Fruta e legumes','#3f9a4a','maca banana laranja pera tomate alface cebola alho batata cenoura limao lima uva morango couve brocolo pepino pimento espinafre abacate kiwi melao melancia cogumelo salsa coentro courgette abobora ananas fruta legume rucula manga pessego ameixa nabo salada tangerina mirtilo framboesa gengibre'],
+ ['talho','Talho e peixaria','#c0392b','frango carne bife porco vaca peru picada salsicha peixe bacalhau salmao pescada camarao dourada sardinha hamburguer costeleta lombo entrecosto polvo lula robalo carapau perna coxa peito'],
+ ['frios','Laticínios, ovos e frios','#2f7fc1','leite iogurte queijo manteiga natas ovo fiambre chourico presunto mozzarella requeijao kefir mortadela bacon nata'],
+ ['padaria','Padaria','#b7791f','pao broa croissant bolo tosta papo-seco carcaca baguete regueifa'],
+ ['mercearia','Mercearia','#8e5a2b','arroz massa esparguete azeite oleo acucar sal farinha cafe cha cereais bolacha atum feijao grao molho ketchup maionese mostarda vinagre mel compota chocolate conserva lentilha aveia cacau fermento tempero oregaos pimenta caldo polpa'],
+ ['bebidas','Bebidas','#1f9aa8','agua sumo vinho cerveja refrigerante coca cola gasosa espumante'],
+ ['congelados','Congelados','#5b7bd5','gelado congelad pizza ervilha douradinho'],
+ ['limpeza','Limpeza da casa','#7b4bb7','detergente lixivia esponja guardanapo amaciador lava-loica pastilhas pano'],
+ ['higiene','Higiene e bebé','#d4508c','champo desodorizante sabonete fralda penso cotonete creme lamina toalhita escova'],
+ ['outros','Outros','#7d756c','']
+].map(([id,label,col,w])=>({id,label,col,words:w?w.split(' '):[]}));
+const PHR=[['papel higienico','higiene'],['pasta de dentes','higiene'],['gel de banho','higiene'],['papel de cozinha','limpeza'],['rolo de cozinha','limpeza'],['sacos do lixo','limpeza'],['saco do lixo','limpeza'],['amaciador de cabelo','higiene'],['feijao verde','fruta'],['ice tea','bebidas'],['limpa vidros','limpeza'],['leite de coco','mercearia'],['agua sanitaria','limpeza'],['lava loica','limpeza'],['detergente da loica','limpeza']];
+const catById=Object.fromEntries(CATS.map(c=>[c.id,c]));
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function guess(name){
+  const n=' '+norm(name).replace(/[^a-z0-9-]+/g,' ')+' ';
+  for(const [p,c] of PHR) if(n.includes(' '+p+' ')||n.includes(' '+p+'s ')) return c;
+  const hit=w=>w&&(n.includes(' '+w+' ')||n.includes(' '+w+'s ')||n.includes(' '+w+'es ')||(w.length>4&&n.includes(' '+w)));
+  for(const c of CATS) for(const w of c.words) if(hit(w)) return c.id;
+  return 'outros';
+}
+const slug=s=>norm(s).replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,80);
+function ago(t){
+  if(!t) return '';
+  const m=Math.round((Date.now()-t)/60000);
+  if(m<1) return 'agora mesmo'; if(m<60) return 'há '+m+' min';
+  const h=Math.round(m/60); if(h<24) return 'há '+h+' h';
+  const d=Math.round(h/24); if(d===1) return 'ontem'; return 'há '+d+' dias';
+}
+const ls={get(k,d){try{const v=localStorage.getItem(KEY+k);return v==null?d:JSON.parse(v)}catch(_){return d}},
+          set(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(_){}}};
+
+const $=id=>document.getElementById(id);
+const opts=CATS.map(c=>`<option value="${c.id}">${esc(c.label)}</option>`).join('');
+$('ct').innerHTML='<option value="">Secção automática</option>'+opts;
+$('ect').innerHTML=opts;
+
+// ---------- estado ----------
+// server = o que o Firebase tem (vem pelo streaming); outbox = alterações deste telemóvel ainda por gravar.
+// O ecrã mostra server + outbox, por isso cada toque aparece logo, mesmo sem rede no supermercado.
+let server={},loaded=false,me=ls.get('nome','');
+let outbox=ls.get('fila',[]);
+let items=new Map();
+const flash=new Set();
+const STATES=['need','cart','bought'];
+const str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
+const num=v=>typeof v==='number'&&isFinite(v)?v:0;
+function clean(d){
+  if(!d||typeof d!=='object'||typeof d.name!=='string'||!d.name.trim()) return null;
+  return {name:str(d.name,80),qty:str(d.qty,20),note:str(d.note,120),cat:catById[d.cat]?d.cat:'outros',
+    state:STATES.includes(d.state)?d.state:'need',by:str(d.by,24),at:num(d.at),
+    boughtAt:num(d.boughtAt),boughtBy:str(d.boughtBy,24),u:num(d.u)};
+}
+function rebuild(){
+  const v={};
+  for(const [id,d] of Object.entries(server||{})) v[id]=d;
+  for(const op of outbox){
+    if(op.k==='del') delete v[op.id];
+    else if(op.k==='put') v[op.id]=op.d;
+    else if(v[op.id]) v[op.id]={...v[op.id],...op.d};
+  }
+  const next=new Map();
+  for(const [id,d] of Object.entries(v)){const c=clean(d);if(c) next.set(id,c)}
+  if(loaded) for(const [id,c] of next){const o=items.get(id);if(o&&(o.state!==c.state||o.qty!==c.qty||o.name!==c.name)&&c.u&&!mineRecent(id)) flash.add(id);
+    if(!o&&!mineRecent(id)) flash.add(id)}
+  items=next;
+}
+const mine=new Map();
+const mineRecent=id=>mine.has(id)&&Date.now()-mine.get(id)<8000;
+
+// ---------- toast ----------
+let tTimer=null,tUndo=null;
+function toast(msg,undo){
+  $('tt').textContent=msg;$('tu').textContent=undo?'Anular':'';tUndo=undo||null;
+  $('toast').classList.add('show');clearTimeout(tTimer);
+  tTimer=setTimeout(()=>{$('toast').classList.remove('show');tUndo=null},undo?6000:3000);
+}
+$('tu').addEventListener('click',()=>{const u=tUndo;tUndo=null;$('toast').classList.remove('show');if(u)u()});
+
+// ---------- gravar no Firebase (fila que sobrevive a falhas de rede) ----------
+const url=id=>`${DB}/${BASE}${id?'/'+encodeURIComponent(id):''}.json`;
+function queue(op){
+  mine.set(op.id,Date.now());
+  outbox.push(op);ls.set('fila',outbox);
+  rebuild();render();flush();
+}
+let flushing=false,retry=null;
+async function flush(){
+  if(flushing) return;flushing=true;clearTimeout(retry);
+  try{
+    while(outbox.length){
+      const op=outbox[0];
+      const method=op.k==='del'?'DELETE':op.k==='put'?'PUT':'PATCH';
+      const r=await fetch(url(op.id),{method,body:op.k==='del'?undefined:JSON.stringify(op.d),headers:{'Content-Type':'application/json'}});
+      if(!r.ok) throw new Error('http '+r.status);
+      // o servidor já tem esta alteração: aplica-a já ao "server" para o ecrã não piscar
+      if(op.k==='del') delete server[op.id]; else if(op.k==='put') server[op.id]=op.d; else if(server[op.id]) server[op.id]={...server[op.id],...op.d};
+      outbox.shift();ls.set('fila',outbox);
+    }
+    setPending(false);
+  }catch(e){
+    setPending(true);
+    retry=setTimeout(flush,8000);
+  }finally{flushing=false}
+}
+let pendingShown=false;
+function setPending(p){pendingShown=p;liveLabel()}
+
+const put=(id,d)=>queue({id,k:'put',d:{...d,u:Date.now()}});
+const patch=(id,p)=>queue({id,k:'patch',d:{...p,u:Date.now()}});
+const del=id=>queue({id,k:'del'});
+
+// ---------- ações ----------
+$('add').addEventListener('submit',e=>{
+  e.preventDefault();
+  let name=$('nm').value.trim(),qty=$('qt').value.trim();
+  if(!name){$('nm').focus();return}
+  const m=!qty&&name.match(/^(\d+(?:[.,]\d+)?\s*(?:x|kg|g|l|un|uns|pacotes?|latas?|garrafas?|embalagens?)?)\s+(?:de\s+)?(.+)$/i);
+  if(m){qty=m[1].trim();name=m[2].trim()}
+  name=name.charAt(0).toUpperCase()+name.slice(1);
+  const id=slug(name)||('i'+Date.now().toString(36));
+  const cur=items.get(id);
+  $('nm').value='';$('qt').value='';$('ct').value='';$('nm').focus();
+  if(cur&&cur.state!=='bought'){
+    if(qty&&qty!==cur.qty) patch(id,{qty});
+    toast(`${cur.name} já estava na lista${qty&&qty!==cur.qty?' — quantidade atualizada':''}.`);
+    return;
+  }
+  const cat=$('ct').value||(cur&&cur.cat)||guess(name);
+  put(id,{name,qty,note:'',cat,state:'need',by:me,at:Date.now()});
+});
+function toggle(id){
+  const it=items.get(id);if(!it) return;
+  patch(id,{state:it.state==='cart'?'need':'cart'});
+}
+$('done').addEventListener('click',()=>{
+  const ids=[...items].filter(([,v])=>v.state==='cart').map(([k])=>k);
+  if(!ids.length) return;
+  const t=Date.now();
+  ids.forEach(id=>patch(id,{state:'bought',boughtAt:t,boughtBy:me}));
+  toast(ids.length===1?'1 artigo comprado e tirado da lista.':`${ids.length} artigos comprados e tirados da lista.`,
+    ()=>ids.forEach(id=>patch(id,{state:'cart'})));
+});
+function readd(id){
+  const it=items.get(id);if(!it) return;
+  patch(id,{state:'need',at:Date.now(),by:me});
+  toast(`${it.name} voltou à lista.`);
+}
+
+// ---------- editar ----------
+let editing=null;
+function openEdit(id){
+  const it=items.get(id);if(!it) return;editing=id;
+  $('enm').value=it.name;$('eqt').value=it.qty;$('ent').value=it.note;$('ect').value=it.cat;
+  $('dlg').showModal();
+}
+$('ecan').addEventListener('click',()=>$('dlg').close());
+$('ef').addEventListener('submit',e=>{
+  e.preventDefault();
+  const id=editing,it=items.get(id);$('dlg').close();if(!it) return;
+  const p={name:$('enm').value.trim()||it.name,qty:$('eqt').value.trim(),note:$('ent').value.trim(),cat:$('ect').value};
+  if(['name','qty','note','cat'].some(k=>it[k]!==p[k])) patch(id,p);
+});
+$('edel').addEventListener('click',()=>{
+  const id=editing,it=items.get(id);$('dlg').close();if(!it) return;
+  const copy={...it};
+  del(id);
+  toast(`${it.name} removido.`,()=>put(id,copy));
+});
+$('list').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-a]');if(!b) return;
+  const id=b.closest('[data-id]').dataset.id;
+  if(b.dataset.a==='t') toggle(id); else if(b.dataset.a==='e') openEdit(id);
+});
+$('hl').addEventListener('click',e=>{
+  const b=e.target.closest('button.back');if(b) readd(b.closest('[data-id]').dataset.id);
+});
+
+// ---------- quem és ----------
+function askWho(){
+  const seen=[...new Set([...items.values()].flatMap(i=>[i.by,i.boughtBy]).filter(Boolean))].slice(0,8);
+  $('wch').innerHTML=seen.map(n=>`<button type="button" data-n="${esc(n)}">${esc(n)}</button>`).join('');
+  $('wnm').value=me;
+  $('who').showModal();
+}
+$('wch').addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(b){$('wnm').value=b.dataset.n;$('wf').requestSubmit()}});
+$('wf').addEventListener('submit',e=>{
+  e.preventDefault();const n=$('wnm').value.trim();if(!n) return;
+  me=n.charAt(0).toUpperCase()+n.slice(1);ls.set('nome',me);$('who').close();showMe();
+});
+$('who').addEventListener('cancel',e=>{if(!me) e.preventDefault()});
+function showMe(){$('eu').hidden=!me;$('eu').textContent=me;}
+$('eu').addEventListener('click',askWho);
+
+// ---------- desenhar ----------
+const CHECK='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const PEN='<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg>';
+function render(){
+  const all=[...items].map(([id,v])=>({id,...v}));
+  const open=all.filter(i=>i.state!=='bought');
+  const cart=open.filter(i=>i.state==='cart').length,need=open.length-cart;
+  if(loaded) $('sum').textContent=!open.length?'Está tudo comprado.':`${need} por comprar`+(cart?` · ${cart} no carrinho`:'');
+  const fa=document.activeElement,fk=fa&&fa.closest&&fa.closest('#list [data-id]')?[fa.closest('[data-id]').dataset.id,fa.dataset.a]:null;
+  const groups=CATS.map(c=>({c,rows:open.filter(i=>i.cat===c.id)
+    .sort((a,b)=>(a.state==='cart')-(b.state==='cart')||a.at-b.at)})).filter(g=>g.rows.length);
+  $('list').innerHTML=groups.map(g=>`<section class="cat"><h2><span class="dot" style="background:${g.c.col}"></span>${esc(g.c.label)}</h2><ul>`+
+    g.rows.map(i=>{
+      const on=i.state==='cart',meta=[i.note,i.by&&('pedido por '+i.by)].filter(Boolean).map(esc).join(' · ');
+      return `<li class="row${on?' on':''}${flash.has(i.id)?' flash':''}" data-id="${esc(i.id)}">
+        <button class="chk" data-a="t" aria-pressed="${on}" aria-label="${on?'Tirar do carrinho':'Pôr no carrinho'}: ${esc(i.name)}"><i>${CHECK}</i></button>
+        <button class="txt" data-a="t" tabindex="-1"><span class="nm">${esc(i.name)}${i.qty?`<span class="qty">${esc(i.qty)}</span>`:''}</span><span class="mt">${meta}</span></button>
+        <button class="ed" data-a="e" aria-label="Editar ${esc(i.name)}">${PEN}</button>
+      </li>`}).join('')+'</ul></section>').join('');
+  flash.clear();
+  if(fk){const el=$('list').querySelector(`[data-id="${CSS.escape(fk[0])}"] [data-a="${fk[1]}"]`);if(el) el.focus()}
+  $('empty').hidden=!loaded||open.length>0;
+
+  const hist=all.filter(i=>i.state==='bought').sort((a,b)=>b.boughtAt-a.boughtAt).slice(0,40);
+  $('hist').hidden=!hist.length;
+  $('hist').querySelector('summary').textContent=`Comprado recentemente (${hist.length})`;
+  $('hl').innerHTML=hist.map(i=>`<li class="hrow" data-id="${esc(i.id)}"><div class="txt"><span class="nm">${esc(i.name)}</span><span class="mt">${esc([i.boughtBy&&('comprado por '+i.boughtBy),ago(i.boughtAt)].filter(Boolean).join(' · '))}</span></div><button class="back" type="button">Voltar à lista</button></li>`).join('');
+
+  $('bn').textContent=cart===1?'1 artigo no carrinho':`${cart} artigos no carrinho`;
+  $('bar').classList.toggle('show',cart>0);
+}
+
+// ---------- ao vivo: streaming do Firebase (EventSource) ----------
+let es=null,esOpen=false,lastMsg=0;
+function liveLabel(){
+  const el=$('live');
+  el.className=esOpen?'on':'off';
+  $('lt').textContent=pendingShown?'Sem rede — as tuas alterações gravam-se quando voltar':
+    esOpen?'Ao vivo':loaded?'A religar…':'A ligar…';
+}
+function setDeep(obj,parts,val){
+  let o=obj;
+  for(let i=0;i<parts.length-1;i++){const k=parts[i];if(!o[k]||typeof o[k]!=='object') o[k]={};o=o[k]}
+  const k=parts[parts.length-1];
+  if(val===null) delete o[k]; else o[k]=val;
+}
+function onStream(kind,ev){
+  lastMsg=Date.now();
+  let m;try{m=JSON.parse(ev.data)}catch(_){return}
+  if(!m||typeof m.path!=='string') return;
+  const parts=m.path.split('/').filter(Boolean);
+  if(kind==='put'){
+    if(!parts.length) server=(m.data&&typeof m.data==='object')?{...m.data}:{};
+    else setDeep(server,parts,m.data);
+  }else if(kind==='patch'&&m.data&&typeof m.data==='object'){
+    for(const [k,v] of Object.entries(m.data)) if(!parts.length) setDeep(server,k.split('/'),v); else setDeep(server,parts.concat(k.split('/')),v);
+  }
+  const first=!loaded;loaded=true;
+  rebuild();render();liveLabel();
+  if(first){$('note').textContent='';if(!me) askWho()}
+}
+function connect(){
+  if(es) es.close();
+  esOpen=false;liveLabel();
+  if(typeof EventSource==='undefined'){poll();return}
+  es=new EventSource(url());
+  es.onopen=()=>{esOpen=true;lastMsg=Date.now();liveLabel()};
+  es.addEventListener('put',e=>onStream('put',e));
+  es.addEventListener('patch',e=>onStream('patch',e));
+  es.addEventListener('keep-alive',()=>{lastMsg=Date.now()});
+  es.addEventListener('cancel',()=>{esOpen=false;liveLabel();$('note').textContent='O Firebase recusou a ligação à lista (regras da base de dados).'});
+  es.onerror=()=>{esOpen=false;liveLabel()};   // o EventSource volta a ligar sozinho
+}
+// sem streaming (browser antigo): ler de 5 em 5 s
+async function poll(){
+  try{const r=await fetch(url(),{cache:'no-store'});if(r.ok){onStream('put',{data:JSON.stringify({path:'/',data:await r.json()})})}}catch(_){}
+  setTimeout(poll,5000);
+}
+// o iPhone corta as ligações quando a app vai para segundo plano: ao voltar, religar logo
+function wake(){
+  if(document.hidden) return;
+  if(!es||es.readyState===2||Date.now()-lastMsg>45000) connect();
+  if(outbox.length) flush();
+  verVersao();
+}
+document.addEventListener('visibilitychange',wake);
+addEventListener('focus',wake);
+addEventListener('online',()=>{connect();flush()});
+setInterval(()=>{if(!document.hidden&&es&&Date.now()-lastMsg>75000) connect()},15000);   // o Firebase manda sinal de vida a cada 30 s
+setInterval(()=>{if($('hist').open) render()},60000);
+
+// ---------- versão nova: recarregar sozinho (nunca com uma janela aberta) ----------
+async function verVersao(){
+  try{
+    const r=await fetch('versao.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok) return;
+    const v=(await r.text()).trim();
+    if(v&&v!==APP_VER&&!$('dlg').open&&!$('who').open&&!$('nm').value) location.replace(location.pathname+'?v='+v);
+  }catch(_){}
+}
+setInterval(verVersao,5*60*1000);
+
+// ---------- instalar no ecrã principal ----------
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+let bip=null;
+function showInst(t,btn){if(ls.get('instX',false)||standalone) return;$('instT').textContent=t;$('instOk').hidden=!btn;$('inst').hidden=false}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;showInst('Põe a lista no ecrã principal para a abrires como uma app.',true)});
+$('instOk').addEventListener('click',async()=>{if(!bip) return;bip.prompt();try{await bip.userChoice}catch(_){}bip=null;$('inst').hidden=true});
+$('instX').addEventListener('click',()=>{$('inst').hidden=true;ls.set('instX',true)});
+if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!standalone) showInst('Para a teres como app: toca em Partilhar e depois em "Adicionar ao ecrã principal".',false);
+if('serviceWorker' in navigator&&!/[?&]nosw/.test(location.search)) addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+
+// ---------- arrancar ----------
+showMe();rebuild();render();liveLabel();
+setTimeout(()=>{if(!loaded){$('sum').textContent='Ainda a ligar…';$('note').textContent='A lista ainda não respondeu. Verifica a ligação à internet; aparece assim que ligar.'}},10000);
+connect();
+if(outbox.length) flush();
+}
+</script>
+</body>
+</html>
