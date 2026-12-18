@@ -224,6 +224,40 @@ details.mais[open] summary::after{transform:rotate(225deg) translateY(-1px)}
 .resp button[aria-pressed=true] svg{color:#fff}
 .quando{display:block;font-size:13px;font-weight:500;color:var(--mut);line-height:1.2}
 
+/* ---------- contas ---------- */
+.cres{padding:18px 16px 8px}
+.cres .tot{font:800 40px/1 var(--disp);letter-spacing:-.03em;margin:4px 0 2px}
+.cres .tot.zero{color:var(--grn)}
+.cres>small{color:var(--mut);font-size:15px;font-weight:600}
+.dev{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line);margin-top:12px}
+.dev+.dev{margin-top:0}
+.dev .av{width:36px;height:36px;font-size:16px;margin:0}
+.dev .q{flex:1;font-weight:700;line-height:1.25}
+.dev .q small{display:block;font-weight:500;font-size:14px;color:var(--mut)}
+.dev .v{font:800 20px/1 var(--disp);white-space:nowrap}
+.dev{flex-wrap:wrap}
+.dev .btn{height:44px;font-size:15px;padding:0 13px;border-radius:13px;flex:1 1 100%;margin-inline-start:46px}
+.eur input::placeholder{font:500 18px/1 Figtree,sans-serif}
+.eur{position:relative}
+.eur input{padding-inline-end:38px;font:800 22px/1 var(--disp)}
+.eur::after{content:"€";position:absolute;right:15px;top:50%;transform:translateY(-50%);font:800 20px/1 var(--disp);color:var(--mut);pointer-events:none}
+.compose h3{margin:2px 2px 0;font:800 18px/1.2 var(--disp)}
+.lojas.quem::before{content:"Pagou:"}
+.lojas.cl::before{content:"Onde:"}
+#cIt{margin:0 2px;font-size:14px;color:var(--mut);display:flex;gap:8px;align-items:flex-start}
+#cIt span{flex:1}
+#cIt button{border:0;background:var(--card2);border-radius:8px;height:28px;width:28px;display:grid;place-items:center;color:var(--mut);flex:none;padding:0}
+#cIt svg{width:15px;height:15px}
+.crow{display:flex;align-items:center;gap:10px;padding:12px 6px 12px 14px;min-height:70px}
+.crow+.crow{border-top:1px solid var(--line)}
+.crow .lojai{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;color:#fff;flex:none}
+.crow .lojai svg{width:20px;height:20px}
+.crow .txt{padding:0}
+.crow .val{font:800 19px/1.2 var(--disp)}
+.crow .pg{flex:none;height:40px;border:0;border-radius:12px;padding:0 12px;font-weight:800;font-size:14px;background:var(--grns);color:var(--grn);display:inline-flex;align-items:center;gap:5px}
+.crow .pg svg{width:16px;height:16px;stroke-width:3}
+.crow.pago .val{color:var(--mut)}
+
 /* ---------- barras de baixo ---------- */
 #bar{position:fixed;left:0;right:0;bottom:calc(var(--nav) + 10px);z-index:6;pointer-events:none;transform:translateY(30px);opacity:0;transition:transform .22s,opacity .22s}
 #bar.show{transform:none;opacity:1}
@@ -231,15 +265,15 @@ details.mais[open] summary::after{transform:rotate(225deg) translateY(-1px)}
 #bar.show .wrap>div{pointer-events:auto}
 #bar p{margin:0;flex:1;font-weight:700}
 #done{height:48px;border:0;border-radius:14px;padding:0 20px;background:var(--sol);color:var(--soli);font-weight:800;font-size:17px;display:inline-flex;align-items:center;gap:6px}
-nav#tabs{position:fixed;left:0;right:0;bottom:0;height:var(--nav);padding:0 max(6px,env(safe-area-inset-left)) env(safe-area-inset-bottom);background:color-mix(in srgb,var(--card) 95%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);z-index:7}
+nav#tabs{position:fixed;left:0;right:0;bottom:0;height:var(--nav);padding:0 max(6px,env(safe-area-inset-left)) env(safe-area-inset-bottom);background:color-mix(in srgb,var(--card) 95%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);z-index:7}
 nav#tabs button{border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-weight:700;font-size:12px;color:var(--mut);position:relative;max-width:140px;margin:0 auto;width:100%}
 nav#tabs button:active{transform:none}
-nav#tabs .ic{width:60px;height:32px;border-radius:16px;display:grid;place-items:center;position:relative;transition:background .2s}
+nav#tabs .ic{width:54px;height:32px;border-radius:16px;display:grid;place-items:center;position:relative;transition:background .2s}
 nav#tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav#tabs button[aria-selected=true]{color:var(--azt)}
 nav#tabs button[aria-selected=true] .ic{background:var(--azs)}
-nav#tabs .badge{position:absolute;top:-4px;left:34px;box-shadow:0 0 0 2px var(--card)}
-nav#tabs .ponto{position:absolute;top:0;left:38px;width:10px;height:10px;border-radius:50%;background:var(--no);box-shadow:0 0 0 2px var(--card)}
+nav#tabs .badge{position:absolute;top:-4px;left:31px;box-shadow:0 0 0 2px var(--card)}
+nav#tabs .ponto{position:absolute;top:0;left:35px;width:10px;height:10px;border-radius:50%;background:var(--no);box-shadow:0 0 0 2px var(--card)}
 
 #toast{position:fixed;left:50%;bottom:calc(var(--nav) + 92px);transform:translate(-50%,16px);opacity:0;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:16px;padding:10px 10px 10px 18px;display:flex;gap:12px;align-items:center;transition:.2s;z-index:8;width:max-content;max-width:calc(100% - 32px);box-shadow:0 10px 30px rgb(0 0 0/.28);font-weight:600}
 #toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
@@ -294,6 +328,7 @@ dialog input,dialog select{height:50px;border:1.5px solid var(--line);border-rad
   <symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-seta" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-conta" viewBox="0 0 24 24"><path d="M6 3h12v18l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4L6 21z"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
 </svg>
 <header>
   <div class="wrap">
@@ -342,6 +377,7 @@ dialog input,dialog select{height:50px;border:1.5px solid var(--line);border-rad
     <div id="inst" hidden><p id="instT"></p><button id="instOk" class="pri" type="button" hidden>Instalar</button><button id="instX" type="button">Fechar</button></div>
     <div class="card bloco" id="iJan"></div>
     <div class="card bloco" id="iTar"></div>
+    <div class="card bloco" id="iCon" hidden></div>
     <div class="card bloco" id="iCom"></div>
     <div class="card bloco" id="iPush"></div>
   </section>
@@ -373,6 +409,27 @@ dialog input,dialog select{height:50px;border:1.5px solid var(--line);border-rad
     </div>
   </section>
 
+  <section id="vContas" hidden>
+    <div class="card cres lift" id="cRes"></div>
+    <form id="cf" class="card compose" autocomplete="off" style="margin-top:14px">
+      <h3>Pôr uma conta</h3>
+      <div class="cin">
+        <div class="eur" style="flex:1"><input id="cval" inputmode="decimal" placeholder="Quanto foi?" aria-label="Valor da conta em euros" maxlength="10" enterkeyhint="done"></div>
+        <button id="cgo" class="mais-go" type="submit"><svg class="i"><use href="#i-mais"/></svg>Pôr</button>
+      </div>
+      <div class="lojas cl" id="clj" role="radiogroup" aria-label="Onde foi"></div>
+      <div class="lojas quem" id="cqm" role="radiogroup" aria-label="Quem pagou"></div>
+      <input id="cnt" placeholder="Nota (opcional)" aria-label="Nota" maxlength="120">
+      <p id="cIt" hidden><span></span><button type="button" id="cItX" aria-label="Tirar a lista do que foi comprado"><svg class="i"><use href="#i-x"/></svg></button></p>
+    </form>
+    <div id="cl"></div>
+    <div class="card empty" id="cEmpty" hidden><span class="ei"><svg class="i"><use href="#i-conta"/></svg></span><b>Nada por pagar</b>Quando alguém fizer as compras, põe aqui quanto pagou.</div>
+    <div id="cPago" hidden>
+      <h2 class="sec">Pago recentemente</h2>
+      <ul id="cpl" class="card"></ul>
+    </div>
+  </section>
+
   <section id="vJantar" hidden>
     <p id="jNota" class="card" style="padding:14px 16px;margin:16px 0 0;color:var(--mut)" hidden></p>
     <div id="jl"></div>
@@ -391,6 +448,7 @@ dialog input,dialog select{height:50px;border:1.5px solid var(--line);border-rad
   <button type="button" role="tab" data-t="compras" id="tCompras"><span class="ic"><svg><use href="#i-carro"/></svg><span class="badge" id="nFalta" hidden></span></span>Compras</button>
   <button type="button" role="tab" data-t="tarefas" id="tTarefa"><span class="ic"><svg><use href="#i-tarefa"/></svg><span class="badge" id="nTarefa" hidden></span></span>Tarefas</button>
   <button type="button" role="tab" data-t="jantar" id="tJantar"><span class="ic"><svg><use href="#i-jantar"/></svg><span class="ponto" id="nJantar" hidden></span></span>Jantares</button>
+  <button type="button" role="tab" data-t="contas" id="tContas"><span class="ic"><svg><use href="#i-conta"/></svg><span class="badge" id="nContas" hidden></span></span>Contas</button>
 </nav>
 
 <div id="aviso" role="alert" aria-live="assertive">
@@ -402,7 +460,7 @@ dialog input,dialog select{height:50px;border:1.5px solid var(--line);border-rad
   </div></div>
 </div>
 
-<div id="toast" role="status"><span id="tt"></span><button id="tu" type="button"></button></div>
+<div id="toast" role="status"><span id="tt"></span><button id="tu" type="button"></button><button id="tu2" type="button"></button></div>
 
 <dialog id="dlg">
   <form method="dialog" id="ef">
@@ -433,6 +491,21 @@ dialog input,dialog select{height:50px;border:1.5px solid var(--line);border-rad
   </form>
 </dialog>
 
+<dialog id="dlgC">
+  <form method="dialog" id="cef">
+    <h3>Editar conta</h3>
+    <label>Valor (€)<input id="ceval" inputmode="decimal" maxlength="10" required></label>
+    <label>Onde<select id="celj"></select></label>
+    <label>Quem pagou<select id="ceqm"></select></label>
+    <label>Nota<input id="cent" maxlength="120"></label>
+    <div class="acts">
+      <button type="button" class="del" id="cedel">Apagar</button>
+      <button type="button" id="cecan">Cancelar</button>
+      <button type="submit" class="pri">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
 <dialog id="who">
   <form method="dialog" id="wf">
     <h3>Quem és?</h3>
@@ -444,7 +517,7 @@ dialog input,dialog select{height:50px;border:1.5px solid var(--line);border-rad
 <script>
 {
 // ---------- configuração ----------
-const APP_VER='20261215205258';   // escrita por scripts/versao.py a cada publicação (igual a versao.txt)
+const APP_VER='20261218095504';   // escrita por scripts/versao.py a cada publicação (igual a versao.txt)
 const DB=window.__DB||'https://fora-da-caixa-b1efa-default-rtdb.europe-west1.firebasedatabase.app';
 const BASE='compras/familia';     // tudo da app fica aqui no Firebase: itens/ (compras) e jantares/
 const KEY='compras-';             // prefixo do localStorage
@@ -471,6 +544,9 @@ const PERFIS=[['Bruno','#2f7fc1'],['Carolina','#d4508c'],['Mãe','#7b4bb7'],['Pa
 const perfil=n=>PERFIS.find(p=>p.nome===n);
 // quem responde nos jantares
 const JANTAM=['Bruno','Carolina'];
+// contas: quem deve o dinheiro das compras (os outros perfis são quem paga e recebe)
+const DEVEDORES=['Mãe','Pai'];
+const PAGAM=()=>PERFIS.map(p=>p.nome).filter(n=>!DEVEDORES.includes(n));
 // lojas (id gravado em "loja"; '' = qualquer uma)
 const LOJAS=[['mercadona','Mercadona','#00843d'],['pingodoce','Pingo Doce','#e2731a'],['lidl','Lidl','#0050aa']].map(([id,label,cor])=>({id,label,cor}));
 const lojaById=Object.fromEntries(LOJAS.map(l=>[l.id,l]));
@@ -512,7 +588,7 @@ $('fl').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)
 // ---------- separadores ----------
 // aba = 'inicio' | 'compras' | 'tarefas' | 'jantar' (barra de baixo); vista = 'pedir' | 'falta' (dentro das compras)
 // A app abre sempre no Início; ?ir=compras|tarefas|jantar (das notificações) abre logo esse separador.
-const ABAS=['inicio','compras','tarefas','jantar'];
+const ABAS=['inicio','compras','tarefas','jantar','contas'];
 let aba='inicio',vista=ls.get('vista','pedir');
 if(!['pedir','falta'].includes(vista)) vista='pedir';
 {const ir=new URLSearchParams(location.search).get('ir');
@@ -521,8 +597,8 @@ if(!['pedir','falta'].includes(vista)) vista='pedir';
 function irPara(a,v){aba=a;if(v){vista=v;ls.set('vista',v)}mostrar();scrollTo(0,0)}
 function mostrar(){
   const c=aba==='compras';
-  $('tInicio').setAttribute('aria-selected',aba==='inicio');$('tCompras').setAttribute('aria-selected',c);$('tTarefa').setAttribute('aria-selected',aba==='tarefas');$('tJantar').setAttribute('aria-selected',aba==='jantar');
-  $('vInicio').hidden=aba!=='inicio';
+  $('tInicio').setAttribute('aria-selected',aba==='inicio');$('tCompras').setAttribute('aria-selected',c);$('tTarefa').setAttribute('aria-selected',aba==='tarefas');$('tJantar').setAttribute('aria-selected',aba==='jantar');$('tContas').setAttribute('aria-selected',aba==='contas');
+  $('vInicio').hidden=aba!=='inicio';$('vContas').hidden=aba!=='contas';
   $('tf').hidden=aba!=='tarefas';$('vTarefa').hidden=aba!=='tarefas';
   $('seg').hidden=!c;
   $('sPedir').setAttribute('aria-selected',vista==='pedir');$('sFalta').setAttribute('aria-selected',vista==='falta');
@@ -531,13 +607,13 @@ function mostrar(){
   $('vFalta').hidden=!(c&&vista==='falta');
   $('vJantar').hidden=aba!=='jantar';
   // o 1.º cartão sobe para cima do cabeçalho azul (Início, Pedir e Tarefas)
-  document.body.classList.toggle('sobe',aba==='inicio'||aba==='tarefas'||(c&&vista==='pedir'));
+  document.body.classList.toggle('sobe',aba==='inicio'||aba==='tarefas'||aba==='contas'||(c&&vista==='pedir'));
   cabecalho();
   render();
 }
 function cabecalho(){
   const h=new Date().getHours(),saud=h<6?'Boa noite':h<13?'Bom dia':h<20?'Boa tarde':'Boa noite';
-  $('tit').textContent=aba==='inicio'?(me?`${saud}, ${me}`:saud):{compras:'Compras',tarefas:'Tarefas',jantar:'Jantares'}[aba];
+  $('tit').textContent=aba==='inicio'?(me?`${saud}, ${me}`:saud):{compras:'Compras',tarefas:'Tarefas',jantar:'Jantares',contas:'Contas'}[aba];
   $('data').textContent=aba==='inicio'?new Date().toLocaleDateString('pt-PT',{weekday:'long',day:'numeric',month:'long'}).replace(/^./,c=>c.toUpperCase()):'';
 }
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b) return;aba=b.dataset.t;mostrar();scrollTo(0,0)});
@@ -549,7 +625,7 @@ $('seg').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b
 let server={},loaded=false,me=ls.get('nome','');
 // cada alteração: {p:'itens/<id>' ou 'jantares/<dia>/<nome>', k:'put'|'patch'|'del', d}
 let outbox=ls.get('fila',[]).map(o=>o.p?o:{...o,p:'itens/'+o.id}).filter(o=>typeof o.p==='string');
-let items=new Map(),jantares={},tarefas=new Map(),estado={};
+let items=new Map(),jantares={},tarefas=new Map(),contas=new Map(),estado={};
 const flash=new Set();
 const STATES=['need','cart','bought'];
 const str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
@@ -564,6 +640,13 @@ function clean(d){
 function cleanT(d){
   if(!d||typeof d!=='object'||typeof d.t!=='string'||!d.t.trim()) return null;
   return {t:str(d.t,120),para:perfil(d.para)?d.para:'',by:str(d.by,24),at:num(d.at),done:d.done===true,doneBy:str(d.doneBy,24),doneAt:num(d.doneAt),u:num(d.u)};
+}
+// contas/<id> = {valor (cêntimos), loja ('' = outra), quem (pagou), nota, itens: [nomes], by, at, pago, pagoAt, pagoPor, u}
+function cleanC(d){
+  if(!d||typeof d!=='object'||!Number.isInteger(d.valor)||d.valor<=0) return null;
+  return {valor:d.valor,loja:lojaById[d.loja]?d.loja:'',quem:perfil(d.quem)?d.quem:'',nota:str(d.nota,120),
+    itens:Array.isArray(d.itens)?d.itens.filter(x=>typeof x==='string').slice(0,40).map(x=>x.slice(0,80)):[],
+    by:str(d.by,24),at:num(d.at),pago:d.pago===true,pagoAt:num(d.pagoAt),pagoPor:str(d.pagoPor,24),u:num(d.u)};
 }
 const segs=p=>p.split('/').filter(Boolean);
 function setDeep(obj,parts,val){
@@ -593,18 +676,24 @@ function rebuild(){
   for(const [id,d] of Object.entries(v.tarefas||{})){const c=cleanT(d);if(c) nt.set(id,c)}
   if(loaded) for(const [id,c] of nt){const o=tarefas.get(id);if(!mineRecent('t:'+id)&&(!o||o.done!==c.done||o.t!==c.t||o.para!==c.para)) flash.add('t:'+id)}
   tarefas=nt;
+  const nc=new Map();
+  for(const [id,d] of Object.entries(v.contas||{})){const c=cleanC(d);if(c) nc.set(id,c)}
+  if(loaded) for(const [id,c] of nc){const o=contas.get(id);if(!mineRecent('c:'+id)&&(!o||o.pago!==c.pago||o.valor!==c.valor)) flash.add('c:'+id)}
+  contas=nc;
   estado=v;   // tudo junto (push/, prefs/ e avisos/ leem-se daqui)
 }
 const mine=new Map();
 const mineRecent=id=>mine.has(id)&&Date.now()-mine.get(id)<8000;
 
 // ---------- toast ----------
-let tTimer=null,tUndo=null;
-function toast(msg,undo){
+let tTimer=null,tUndo=null,tMais=null;
+function toast(msg,undo,mais){   // mais = {label, fn}: um 2.º botão (ex.: "Pôr a conta")
   $('tt').textContent=msg;$('tu').textContent=undo?'Anular':'';tUndo=undo||null;
+  $('tu2').textContent=mais?mais.label:'';tMais=mais?mais.fn:null;
   $('toast').classList.add('show');clearTimeout(tTimer);
-  tTimer=setTimeout(()=>{$('toast').classList.remove('show');tUndo=null},undo?6000:3000);
+  tTimer=setTimeout(()=>{$('toast').classList.remove('show');tUndo=null;tMais=null},mais?9000:undo?6000:3000);
 }
+$('tu2').addEventListener('click',()=>{const f=tMais;tMais=null;$('toast').classList.remove('show');if(f)f()});
 $('tu').addEventListener('click',()=>{const u=tUndo;tUndo=null;$('toast').classList.remove('show');if(u)u()});
 
 // ---------- gravar no Firebase (fila que sobrevive a falhas de rede) ----------
@@ -612,6 +701,7 @@ const url=p=>`${DB}/${BASE}${p?'/'+segs(p).map(encodeURIComponent).join('/'):''}
 function queue(op){
   if(op.p.startsWith('itens/')) mine.set(op.p.slice(6),Date.now());
   if(op.p.startsWith('tarefas/')) mine.set('t:'+op.p.slice(8),Date.now());
+  if(op.p.startsWith('contas/')) mine.set('c:'+op.p.slice(7),Date.now());
   outbox.push(op);ls.set('fila',outbox);
   rebuild();render();flush();
 }
@@ -668,9 +758,11 @@ $('done').addEventListener('click',()=>{
   const ids=[...items].filter(([,v])=>v.state==='cart').map(([k])=>k);
   if(!ids.length) return;
   const t=Date.now();
+  const nomes=ids.map(id=>items.get(id)?.name).filter(Boolean);
   ids.forEach(id=>patch(id,{state:'bought',boughtAt:t,boughtBy:me}));
-  toast(ids.length===1?'1 artigo comprado e tirado da lista.':`${ids.length} artigos comprados e tirados da lista.`,
-    ()=>ids.forEach(id=>patch(id,{state:'cart'})));
+  toast(ids.length===1?'1 artigo comprado.':`${ids.length} artigos comprados.`,
+    ()=>ids.forEach(id=>patch(id,{state:'cart'})),
+    DEVEDORES.includes(me)?null:{label:'Pôr a conta',fn:()=>novaConta(nomes,filtro)});
 });
 function readd(id){
   const it=items.get(id);if(!it) return;
@@ -832,6 +924,117 @@ function renderTarefas(){
   $('td').innerHTML=fe.map(x=>`<li class="hrow" data-tid="${esc(x.id)}"><div class="txt"><span class="nm">${esc(x.t)}</span><span class="mt">${[x.doneBy&&('feito por '+avatar(x.doneBy)+esc(x.doneBy)),esc(ago(x.doneAt))].filter(Boolean).join(' · ')}</span></div><button class="back" type="button">Voltar a pôr</button></li>`).join('');
 }
 
+// ---------- contas ----------
+// Quem faz as compras (Bruno/Carolina) põe aqui quanto pagou; a Mãe e o Pai (DEVEDORES) veem quanto devem a cada um
+// e carregam em "Já paguei" (quem recebeu pode carregar em "Recebi"). Avisa a Mãe e o Pai de cada conta nova
+// e quem pagou quando lhe pagam (no ecrã e no telemóvel).
+const aoA=q=>(q==='Carolina'||q==='Mãe'?'à ':'ao ')+esc(q);
+const eur=c=>(c/100).toLocaleString('pt-PT',{style:'currency',currency:'EUR'});
+function lerValor(t){
+  const s=String(t||'').replace(/[€\s]/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.');
+  if(!/^\d+(\.\d{0,2})?$/.test(s)) return 0;
+  const c=Math.round(parseFloat(s)*100);return c>0&&c<1e7?c:0;
+}
+let cLoja='',cQuem='',cItens=[];
+const lojaChips=(sel)=>[...LOJAS,{id:'',label:'Outra'}].map(l=>`<button type="button" role="radio" aria-checked="${l.id===sel}" data-l="${l.id}">${l.id?`<span class="lj" style="background:${l.cor}"></span>`:''}${esc(l.label)}</button>`).join('');
+function drawConta(){
+  $('clj').innerHTML=lojaChips(cLoja);
+  if(!PAGAM().includes(cQuem)) cQuem=PAGAM().includes(me)?me:PAGAM()[0];
+  $('cqm').innerHTML=PAGAM().map(n=>`<button type="button" role="radio" aria-checked="${n===cQuem}" data-p="${esc(n)}">${avatar(n)}${esc(n)}</button>`).join('');
+  $('cIt').hidden=!cItens.length;
+  $('cIt').querySelector('span').textContent=cItens.length?'Leva: '+cItens.join(', '):'';
+}
+$('clj').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b) return;cLoja=b.dataset.l;drawConta()});
+$('cqm').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b) return;cQuem=b.dataset.p;drawConta()});
+$('cItX').addEventListener('click',()=>{cItens=[];drawConta()});
+function novaConta(nomes,loja){
+  cItens=(nomes||[]).slice(0,40);cLoja=lojaById[loja]?loja:'';cQuem=me;
+  irPara('contas');drawConta();
+  setTimeout(()=>$('cval').focus(),50);
+}
+$('cf').addEventListener('submit',e=>{
+  e.preventDefault();
+  const valor=lerValor($('cval').value);
+  if(!valor){toast('Escreve quanto foi, por exemplo 45,30.');$('cval').focus();return}
+  if(!me){askWho();return}
+  const id='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  const quem=PAGAM().includes(cQuem)?cQuem:me,loja=cLoja;
+  queue({p:'contas/'+id,k:'put',d:{valor,loja,quem,nota:$('cnt').value.trim(),itens:cItens,by:me,at:Date.now(),pago:false,u:Date.now()}});
+  avisar('conta','contas/'+id,`${eur(valor)}${lojaById[loja]?' · '+lojaById[loja].label:''} · pago por ${quem}`,DEVEDORES);
+  $('cval').value='';$('cnt').value='';cItens=[];cLoja='';drawConta();$('cval').blur();
+  toast(`Conta de ${eur(valor)} posta. A Mãe e o Pai já veem.`);
+});
+function pagar(ids){
+  const cs=ids.map(id=>[id,contas.get(id)]).filter(([,c])=>c&&!c.pago);if(!cs.length) return;
+  const t=Date.now();
+  for(const [id] of cs) queue({p:'contas/'+id,k:'patch',d:{pago:true,pagoAt:t,pagoPor:me,u:t}});
+  // avisar quem pagou as compras (se não foi ele a carregar em "Recebi")
+  const porQuem={};for(const [id,c] of cs) (porQuem[c.quem]=porQuem[c.quem]||[]).push([id,c]);
+  for(const [q,l] of Object.entries(porQuem)) if(q&&q!==me) avisar('pago','contas/'+l[0][0],`${eur(l.reduce((s,[,c])=>s+c.valor,0))}${l.length>1?` (${l.length} contas)`:''}`,[q]);
+  const tot=cs.reduce((s,[,c])=>s+c.valor,0);
+  toast(`${eur(tot)} pago${cs.length>1?` (${cs.length} contas)`:''}.`,()=>cs.forEach(([id])=>queue({p:'contas/'+id,k:'patch',d:{pago:false,u:Date.now()}})));
+}
+const lblPagar=()=>DEVEDORES.includes(me)?'Já paguei':'Recebi';
+function contaRow(id,c){
+  const L=lojaById[c.loja];
+  const meta=[L?L.label:'Outra loja',(d=>`${d.getDate()} ${MESES[d.getMonth()]}`)(new Date(c.at)),c.quem&&('pagou '+avatar(c.quem)+esc(c.quem)),
+    c.pago&&('pago '+esc(ago(c.pagoAt))+(c.pagoPor?' · marcado por '+esc(c.pagoPor):''))].filter(Boolean).join(' · ');
+  const extra=[c.nota&&esc(c.nota),c.itens.length&&esc(c.itens.length>6?c.itens.slice(0,6).join(', ')+` e mais ${c.itens.length-6}`:c.itens.join(', '))].filter(Boolean).join('<br>');
+  return `<li class="crow${c.pago?' pago':''}${flash.has('c:'+id)?' flash':''}" data-cid="${esc(id)}">
+    <span class="lojai" style="background:${L?L.cor:'#7d756c'}">${ICO('conta')}</span>
+    <div class="txt"><span class="val">${eur(c.valor)}</span><span class="mt">${meta}</span>${extra?`<span class="mt">${extra}</span>`:''}</div>
+    ${c.pago?'<button class="back" type="button" data-a="desp">Desfazer</button>':DEVEDORES.includes(me)||c.quem===me?`<button class="pg" type="button" data-a="pg">${ICO('ok')}${lblPagar()}</button>`:''}
+    <button class="ed" data-a="ce" aria-label="Editar conta de ${eur(c.valor)}">${PEN}</button></li>`;
+}
+const porPagar=()=>[...contas].filter(([,c])=>!c.pago).sort((a,b)=>b[1].at-a[1].at);
+function dividas(){const d={};for(const [,c] of porPagar()) d[c.quem||'?']=(d[c.quem||'?']||0)+c.valor;return d}
+function renderContas(){
+  const ab=porPagar(),d=dividas(),tot=ab.reduce((s,[,c])=>s+c.valor,0);
+  const eu=DEVEDORES.includes(me);
+  $('cRes').innerHTML=`<small>${eu?'A Mãe e o Pai devem':me&&d[me]?'Os pais devem-te':'A Mãe e o Pai devem'}</small>`+
+    `<div class="tot${tot?'':' zero'}">${eur(!eu&&me&&d[me]!==undefined?d[me]:tot)}</div>`+
+    (tot?'':`<small>Está tudo pago.</small>`)+
+    Object.entries(d).sort((a,b)=>b[1]-a[1]).map(([q,v])=>{const n=ab.filter(([,c])=>c.quem===q).length;
+      return `<div class="dev">${avatar(q)}<span class="q">${esc(q)}<small>${eu?'devem-lhe · ':''}${n===1?'1 conta':n+' contas'} por pagar</small></span><span class="v">${eur(v)}</span>${eu||q===me?`<button class="btn ${eu?'pri':'sec'}" type="button" data-tudo="${esc(q)}">${eu?'Paguei tudo':'Recebi tudo'}</button>`:''}</div>`}).join('');
+  $('cf').hidden=eu;
+  $('cl').innerHTML=ab.length?`<h2 class="sec">Por pagar <span class="n">${ab.length}</span></h2><ul class="card">${ab.map(([id,c])=>contaRow(id,c)).join('')}</ul>`:'';
+  $('cEmpty').hidden=!loaded||ab.length>0||!eu;
+  const pg=[...contas].filter(([,c])=>c.pago).sort((a,b)=>b[1].pagoAt-a[1].pagoAt).slice(0,15);
+  $('cPago').hidden=!pg.length;
+  $('cpl').innerHTML=pg.map(([id,c])=>contaRow(id,c)).join('');
+}
+for(const el of ['cl','cpl','cRes']) $(el).addEventListener('click',e=>{
+  const t=e.target.closest('[data-tudo]');
+  if(t){pagar(porPagar().filter(([,c])=>(c.quem||'?')===t.dataset.tudo).map(([id])=>id));return}
+  const b=e.target.closest('button[data-a]');if(!b) return;
+  const id=b.closest('[data-cid]').dataset.cid;
+  if(b.dataset.a==='pg') pagar([id]);
+  else if(b.dataset.a==='desp'){queue({p:'contas/'+id,k:'patch',d:{pago:false,u:Date.now()}});toast('A conta voltou para "Por pagar".')}
+  else if(b.dataset.a==='ce') openEditC(id);
+});
+let editC=null;
+$('celj').innerHTML=LOJAS.map(l=>`<option value="${l.id}">${esc(l.label)}</option>`).join('')+'<option value="">Outra loja</option>';
+function openEditC(id){
+  const c=contas.get(id);if(!c) return;editC=id;
+  $('ceqm').innerHTML=PERFIS.map(p=>`<option value="${esc(p.nome)}">${esc(p.nome)}</option>`).join('');
+  $('ceval').value=(c.valor/100).toFixed(2).replace('.',',');$('celj').value=c.loja;$('ceqm').value=c.quem;$('cent').value=c.nota;
+  $('dlgC').showModal();
+}
+$('cecan').addEventListener('click',()=>$('dlgC').close());
+$('cef').addEventListener('submit',e=>{
+  e.preventDefault();const id=editC,c=contas.get(id);
+  const valor=lerValor($('ceval').value);if(!valor){$('ceval').focus();return}
+  $('dlgC').close();if(!c) return;
+  const p={valor,loja:$('celj').value,quem:$('ceqm').value,nota:$('cent').value.trim()};
+  if(['valor','loja','quem','nota'].some(k=>p[k]!==c[k])) queue({p:'contas/'+id,k:'patch',d:{...p,u:Date.now()}});
+});
+$('cedel').addEventListener('click',()=>{
+  const id=editC,c=contas.get(id);$('dlgC').close();if(!c) return;
+  const copy={...c};queue({p:'contas/'+id,k:'del'});
+  toast('Conta apagada.',()=>queue({p:'contas/'+id,k:'put',d:{...copy,u:Date.now()}}));
+});
+drawConta();
+
 // ---------- início ----------
 function renderInicio(open,ab){
   const [h,am]=dias(),dh=diaKey(h),da=diaKey(am);
@@ -860,6 +1063,12 @@ function renderInicio(open,ab){
     `<p>${!loaded?'A carregar…':!open.length?'Não falta nada em casa.':open.length===1?'Falta comprar 1 coisa.':`Faltam comprar ${open.length} coisas.`}</p>`+
     (open.length?`<div class="chips">${nomes.slice(0,10).map(i=>`<span>${esc(i.name)}</span>`).join('')}${open.length>10?`<span class="mais">+${open.length-10}</span>`:''}</div>`:'')+
     `<div class="dois"><button class="btn sol" type="button" data-ir="pedir">${ICO('mais')}Pedir</button><button class="btn sec" type="button" data-ir="falta">Vou às compras</button></div>`;
+  // contas por pagar
+  const d=dividas(),tot=Object.values(d).reduce((a,b)=>a+b,0),devo=DEVEDORES.includes(me);
+  $('iCon').hidden=!tot||(!devo&&!d[me]);
+  if(tot) $('iCon').innerHTML=`<h3><span class="ti ti c">${ICO('conta')}</span>Contas<button class="lk" type="button" data-ir="contas">Ver ${ICO('seta')}</button></h3>`+
+    (devo?Object.entries(d).map(([q,v])=>`<div class="dev">${avatar(q)}<span class="q">Devem ${aoA(q)}</span><span class="v">${eur(v)}</span></div>`).join('')
+       :`<div class="dev">${avatar(me)}<span class="q">Os pais devem-te</span><span class="v">${eur(d[me]||0)}</span></div>`);
   pushRender();
 }
 $('vInicio').addEventListener('click',e=>{
@@ -884,7 +1093,7 @@ function avisar(tipo,ref,texto,para,paraQuem){
   const subs=estado.push||{},prefs=estado.prefs||{};
   for(const n of para){
     if(n===me||!subs[n]||typeof subs[n]!=='object'||!Object.keys(subs[n]).length) continue;
-    if((prefs[n]||{})[tipo==='tarefa'?'tarefas':'compras']===false) continue;
+    if((prefs[n]||{})[{tarefa:'tarefas',compra:'compras',conta:'contas',pago:'contas'}[tipo]]===false) continue;
     const id='a'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
     queue({p:'avisos/'+id,k:'put',d:{para:n,de:me,tipo,texto:String(texto).slice(0,120),ref,paraMim:paraQuem===n,criado:Date.now()}});
   }
@@ -895,6 +1104,11 @@ function novidades(){
   const pedidos=[];
   for(const [id,i] of items) if(i.state!=='bought'&&i.at) pedidos.push({tipo:'compra',id,de:i.by,t:i.name,at:i.at});
   for(const [id,x] of tarefas) if(!x.done&&x.at) pedidos.push({tipo:'tarefa',id,de:x.by,t:x.t,mim:x.para===me,para:x.para,at:x.at});
+  for(const [id,c] of contas){
+    const t=`${eur(c.valor)}${lojaById[c.loja]?' · '+lojaById[c.loja].label:''}`;
+    if(!c.pago&&c.at&&DEVEDORES.includes(me)) pedidos.push({tipo:'conta',id,de:c.by,t,at:c.at});
+    if(c.pago&&c.pagoAt&&c.quem===me) pedidos.push({tipo:'pago',id,de:c.pagoPor,t,at:c.pagoAt});
+  }
   if(!visto){   // 1.ª vez neste telemóvel: não avisar do que já lá estava
     visto=Math.max(1,...pedidos.map(x=>x.at));ls.set('visto',visto);
   }else{
@@ -910,26 +1124,29 @@ function novidades(){
 }
 function mostrarAviso(){
   // tirar o que entretanto já foi comprado/feito
-  avLista=avLista.filter(x=>x.tipo==='compra'?items.get(x.id)?.state!=='bought'&&items.has(x.id):tarefas.has(x.id)&&!tarefas.get(x.id).done);
+  avLista=avLista.filter(x=>x.tipo==='compra'?items.get(x.id)?.state!=='bought'&&items.has(x.id):
+    x.tipo==='tarefa'?tarefas.has(x.id)&&!tarefas.get(x.id).done:x.tipo==='conta'?contas.has(x.id)&&!contas.get(x.id).pago:contas.has(x.id)&&contas.get(x.id).pago);
   if(!avLista.length){fecharAviso();return}
   const quem=[...new Set(avLista.map(x=>x.de))],n=avLista.length;
-  const tar=avLista.filter(x=>x.tipo==='tarefa'),com=n-tar.length;
+  const tar=avLista.filter(x=>x.tipo==='tarefa'),com=avLista.filter(x=>x.tipo==='compra').length,dinheiro=avLista.some(x=>x.tipo==='conta'||x.tipo==='pago');
   let t;
-  if(n===1){const x=avLista[0];t=x.tipo==='tarefa'?(x.mim?`${x.de} pediu-te uma tarefa`:`${x.de} pediu uma tarefa`):`${x.de} pediu uma compra`}
-  else{const p=[];if(tar.length) p.push(tar.length===1?'1 tarefa':`${tar.length} tarefas`);if(com) p.push(com===1?'1 compra':`${com} compras`);
+  if(n===1){const x=avLista[0];t={tarefa:x.mim?`${x.de} pediu-te uma tarefa`:`${x.de} pediu uma tarefa`,compra:`${x.de} pediu uma compra`,conta:`${x.de} pôs uma conta`,pago:`${x.de} pagou-te`}[x.tipo]}
+  else if(!dinheiro){const p=[];if(tar.length) p.push(tar.length===1?'1 tarefa':`${tar.length} tarefas`);if(com) p.push(com===1?'1 compra':`${com} compras`);
     t=`${quem.length===1?quem[0]:'A família'} pediu ${p.join(' e ')}`}
+  else t=`${n} novidades`;
   $('avT').textContent=t;
-  $('avL').innerHTML=avLista.slice(-4).map(x=>`<li>${avatar(x.de)}<span><b>${esc(x.t)}</b>${x.tipo==='tarefa'?(x.mim?' · para ti':' · para qualquer um'):''}</span></li>`).join('')+(n>4?`<li>e mais ${n-4}…</li>`:'');
-  $('avVer').textContent=tar.length?'Ver tarefas':'Ver lista';
+  const pre={conta:'Conta: ',pago:'Pagou: '};
+  $('avL').innerHTML=avLista.slice(-4).map(x=>`<li>${avatar(x.de)}<span>${pre[x.tipo]||''}<b>${esc(x.t)}</b>${x.tipo==='tarefa'?(x.mim?' · para ti':' · para qualquer um'):''}</span></li>`).join('')+(n>4?`<li>e mais ${n-4}…</li>`:'');
+  $('avVer').textContent=dinheiro?'Ver contas':tar.length?'Ver tarefas':'Ver lista';
   $('aviso').classList.add('show');
   try{navigator.vibrate&&navigator.vibrate([60,40,60])}catch(_){}
 }
 function fecharAviso(){$('aviso').classList.remove('show');avLista=[]}
 $('avX').addEventListener('click',fecharAviso);
-$('avVer').addEventListener('click',()=>{const t=avLista.some(x=>x.tipo==='tarefa');fecharAviso();if(t) irPara('tarefas'); else irPara('compras','falta')});
+$('avVer').addEventListener('click',()=>{const d=avLista.some(x=>x.tipo==='conta'||x.tipo==='pago'),t=avLista.some(x=>x.tipo==='tarefa');fecharAviso();if(d) irPara('contas'); else if(t) irPara('tarefas'); else irPara('compras','falta')});
 
 // ---------- notificações no telemóvel (Web Push) ----------
-// push/<nome>/<chave> = {endpoint, keys, criado, ua}; prefs/<nome> = {compras, tarefas} (false = não avisar disso).
+// push/<nome>/<chave> = {endpoint, keys, criado, ua}; prefs/<nome> = {compras, tarefas, contas} (false = não avisar disso).
 // No iPhone só funciona com a app aberta pelo ícone do ecrã principal (iOS 16.4 ou mais recente).
 const pushPode=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
 const pushIOSsemEcra=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)&&!(navigator.standalone||matchMedia('(display-mode: standalone)').matches);
@@ -979,7 +1196,7 @@ async function pushRender(){
       if(sub&&g&&g.nome===me){
         const pr=(estado.prefs||{})[me]||{};
         t='Ligadas: quando alguém te pede alguma coisa, chega um aviso ao telemóvel, mesmo com a app fechada (pode demorar uns minutos).';
-        b=`<div class="acts2"><button class="sw" type="button" role="switch" data-pref="compras" aria-checked="${pr.compras!==false}"><i>${ok}</i>Compras</button><button class="sw" type="button" role="switch" data-pref="tarefas" aria-checked="${pr.tarefas!==false}"><i>${ok}</i>Tarefas</button><button class="lnk" type="button" id="pushOff">Desligar</button></div>`;
+        b=`<div class="acts2"><button class="sw" type="button" role="switch" data-pref="compras" aria-checked="${pr.compras!==false}"><i>${ok}</i>Compras</button><button class="sw" type="button" role="switch" data-pref="tarefas" aria-checked="${pr.tarefas!==false}"><i>${ok}</i>Tarefas</button><button class="sw" type="button" role="switch" data-pref="contas" aria-checked="${pr.contas!==false}"><i>${ok}</i>Contas</button><button class="lnk" type="button" id="pushOff">Desligar</button></div>`;
         // se o telemóvel saiu da lista (ex.: o Firebase apagou-o), volta a pôr
         if(loaded&&!((estado.push||{})[me]||{})[g.k]) pushGuardar(sub,me);
       }else{
@@ -995,7 +1212,7 @@ $('iPush').addEventListener('click',e=>{
   if(e.target.closest('#pushOn')) pushLigar();
   else if(e.target.closest('#pushOff')) pushDesligar();
   else{const s=e.target.closest('[data-pref]');if(!s||!me) return;
-    const pr={compras:true,tarefas:true,...((estado.prefs||{})[me]||{})};pr[s.dataset.pref]=!(pr[s.dataset.pref]!==false);
+    const pr={compras:true,tarefas:true,contas:true,...((estado.prefs||{})[me]||{})};pr[s.dataset.pref]=!(pr[s.dataset.pref]!==false);
     queue({p:'prefs/'+me,k:'put',d:pr})}
 });
 
@@ -1006,6 +1223,9 @@ function limpar(){
   const t30=Date.now()-30*864e5,velho=diaKey(addDias(new Date(),-14));
   for(const [id,d] of Object.entries(server.tarefas||{})){const x=cleanT(d);if(x&&x.done&&x.doneAt&&x.doneAt<t30) queue({p:'tarefas/'+id,k:'del'})}
   for(const dia of Object.keys(server.jantares||{})) if(/^\d{4}-\d{2}-\d{2}$/.test(dia)&&dia<velho) queue({p:'jantares/'+dia,k:'del'});
+  // contas pagas há mais de 90 dias
+  const t90=Date.now()-90*864e5;
+  for(const [id,d] of Object.entries(server.contas||{})){const c=cleanC(d);if(c&&c.pago&&c.pagoAt&&c.pagoAt<t90) queue({p:'contas/'+id,k:'del'})}
   // avisos que ninguém mandou (ex.: sem o segredo das notificações) não ficam para sempre
   for(const [k,v] of Object.entries(server.avisos||{})) if(!v||!(v.criado>Date.now()-864e5)) queue({p:'avisos/'+k,k:'del'});
 }
@@ -1045,6 +1265,7 @@ function render(){
   $('nJantar').hidden=!porResponder();
   const ab=abertas(),minhas=ab.filter(paraMim).length;
   $('nTarefa').hidden=!minhas;$('nTarefa').textContent=minhas;
+  const npp=porPagar().length;$('nContas').hidden=!(npp&&DEVEDORES.includes(me));$('nContas').textContent=npp;
 
   if(loaded){
     if(aba==='jantar'){
@@ -1054,6 +1275,9 @@ function render(){
     }else if(aba==='tarefas'){
       const pt=ab.filter(x=>me&&x.para===me).length;
       $('sum').textContent=!ab.length?'Não há nada por fazer.':`${ab.length} por fazer`+(pt?` · ${pt} para ti`:'');
+    }else if(aba==='contas'){
+      const t=porPagar().reduce((s,[,c])=>s+c.valor,0);
+      $('sum').textContent=t?`A Mãe e o Pai devem ${eur(t)}.`:'Está tudo pago.';
     }else if(aba==='inicio'){
       const pt=ab.filter(paraMim).length,p=[];
       if(open.length) p.push(open.length===1?'1 coisa por comprar':`${open.length} coisas por comprar`);
@@ -1099,6 +1323,7 @@ function render(){
   if(aba==='jantar') renderJantar();
   if(aba==='tarefas') renderTarefas();
   if(aba==='inicio') renderInicio(open,ab);
+  if(aba==='contas') renderContas();
 
   $('bn').textContent=cart===1?'1 artigo no carrinho':`${cart} artigos no carrinho`;
   $('bar').classList.toggle('show',cart>0&&aba==='compras'&&vista==='falta');
@@ -1177,7 +1402,7 @@ async function verVersao(){
   try{
     const r=await fetch('versao.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok) return;
     const v=(await r.text()).trim();
-    if(v&&v!==APP_VER&&!$('dlg').open&&!$('dlgT').open&&!$('who').open&&!$('nm').value&&!$('tnm').value&&!$('aviso').classList.contains('show')) location.replace(location.pathname+'?v='+v);
+    if(v&&v!==APP_VER&&!$('dlg').open&&!$('dlgT').open&&!$('who').open&&!$('dlgC').open&&!$('nm').value&&!$('tnm').value&&!$('cval').value&&!$('aviso').classList.contains('show')) location.replace(location.pathname+'?v='+v);
   }catch(_){}
 }
 setInterval(verVersao,5*60*1000);

@@ -1,7 +1,7 @@
 """Casa — envia as notificações dos pedidos (GitHub Action avisos.yml, de 5 em 5 minutos).
 
-Quando alguém pede uma compra ou uma tarefa, a app escreve um aviso por pessoa em
-compras/familia/avisos/<chave> = {para, de, tipo: 'compra'|'tarefa', texto, ref, criado}.
+Quando alguém pede uma compra ou uma tarefa, põe uma conta das compras ou paga uma conta, a app escreve um aviso por pessoa em
+compras/familia/avisos/<chave> = {para, de, tipo: 'compra'|'tarefa'|'conta'|'pago', texto, ref, criado}.
 Cada telemóvel que ligou as notificações (separador Início) está em compras/familia/push/<nome>/<chave> = {endpoint, keys:{p256dh, auth}}.
 Este script junta os avisos de cada pessoa numa só notificação (Web Push, RFC 8291 + VAPID RFC 8292) e apaga-os.
 Não avisa do que entretanto já foi comprado ou feito; avisos com mais de 12 h deitam-se fora;
@@ -91,6 +91,9 @@ def ainda_vale(av, tudo):
     if ref.startswith('tarefas/'):
         t = (tudo.get('tarefas') or {}).get(ref[8:])
         return bool(t) and not t.get('done')
+    if ref.startswith('contas/'):
+        c = (tudo.get('contas') or {}).get(ref[7:])
+        return bool(c) and bool(c.get('pago')) == (av.get('tipo') == 'pago')
     return True
 
 
@@ -98,7 +101,9 @@ def juntar(lista):
     """Uma notificação por pessoa: título e texto a partir de todos os avisos dela."""
     lista = sorted(lista, key=lambda a: a.get('criado', 0))
     tarefas = [a for a in lista if a.get('tipo') == 'tarefa']
-    compras = [a for a in lista if a.get('tipo') != 'tarefa']
+    compras = [a for a in lista if a.get('tipo') == 'compra']
+    contas = [a for a in lista if a.get('tipo') == 'conta']
+    pagos = [a for a in lista if a.get('tipo') == 'pago']
     quem = []
     for a in lista:
         if a.get('de') and a['de'] not in quem: quem.append(a['de'])
@@ -107,22 +112,29 @@ def juntar(lista):
         return t[0] if len(t) == 1 else ', '.join(t[:-1]) + ' e ' + t[-1]
     if len(lista) == 1:
         a = lista[0]
+        de = a.get('de', 'Alguém')
         if a.get('tipo') == 'tarefa':
-            titulo = f"{a.get('de', 'Alguém')} pediu-te uma tarefa" if a.get('paraMim') else f"{a.get('de', 'Alguém')} pediu uma tarefa"
+            titulo = f"{de} pediu-te uma tarefa" if a.get('paraMim') else f"{de} pediu uma tarefa"
+        elif a.get('tipo') == 'conta':
+            titulo = f"{de} pôs uma conta das compras"
+        elif a.get('tipo') == 'pago':
+            titulo = f"{de} pagou-te"
         else:
-            titulo = f"{a.get('de', 'Alguém')} pediu uma compra"
+            titulo = f"{de} pediu uma compra"
         texto = a.get('texto', '')
     else:
         de = quem[0] if len(quem) == 1 else 'A família'
         partes = []
         if tarefas: partes.append('1 tarefa' if len(tarefas) == 1 else f'{len(tarefas)} tarefas')
         if compras: partes.append('1 compra' if len(compras) == 1 else f'{len(compras)} compras')
-        titulo = f"{de} pediu {' e '.join(partes)}"
+        titulo = f"{de} pediu {' e '.join(partes)}" if not (contas or pagos) else f'{len(lista)} novidades na Casa'
         linhas = []
         if tarefas: linhas.append('Tarefas: ' + nomes(tarefas))
         if compras: linhas.append('Compras: ' + nomes(compras))
+        if contas: linhas.append('Contas: ' + nomes(contas))
+        if pagos: linhas.append('Pagaram-te: ' + nomes(pagos))
         texto = '\n'.join(linhas)
-    ir = 'tarefas' if tarefas else 'compras'
+    ir = 'contas' if (contas or pagos) else 'tarefas' if tarefas else 'compras'
     return {'titulo': titulo, 'texto': texto[:300], 'url': f'./?ir={ir}', 'tag': 'casa-pedidos'}
 
 
